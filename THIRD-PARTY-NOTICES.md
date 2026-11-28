@@ -90,10 +90,9 @@ Microsoft.Extensions.Hosting 以 MIT 发布
 
 | 文件 | 内容 |
 |---|---|
-| [licenses/GPL-3.0.txt](licenses/GPL-3.0.txt) | 本项目原创代码使用的 GPL-3.0 全文 |
-| [licenses/AGPL-3.0.txt](licenses/AGPL-3.0.txt) | 原项目参考的 AGPL-3.0 全文 |
-| [licenses/MIT.txt](licenses/MIT.txt) | MIT 许可证文本 |
-| [licenses/Apache-2.0.txt](licenses/Apache-2.0.txt) | Apache-2.0 许可证全文 |
+| [licenses/GPL-3.0.txt](licenses/GPL-3.0.txt) | 本项目使用的 GPL-3.0 许可证 |
+| [licenses/MIT.txt](licenses/MIT.txt) | MIT 许可证 |
+| [licenses/Apache-2.0.txt](licenses/Apache-2.0.txt) | Apache-2.0 许可证 |
 | [licenses/LGPL-2.1.txt](licenses/LGPL-2.1.txt) | LGPL-2.1 许可证全文 |
 | [licenses/LGPL-2.1-NOTICE.txt](licenses/LGPL-2.1-NOTICE.txt) | LGPL-2.1 源码获取和分发说明 |
 | [licenses/BepInEx-NOTICE.txt](licenses/BepInEx-NOTICE.txt) | BepInEx 及其运行时依赖说明 |

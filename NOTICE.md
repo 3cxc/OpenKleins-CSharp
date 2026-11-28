@@ -46,7 +46,7 @@ OpenKleins-CSharp 的使用 GPL-3.0 许可证授权，具体见 [LICENSE](LICENS
 | Microsoft.Extensions.Hosting | 服务端宿主 | MIT |
 | .NET Runtime | 运行时和基础库 | MIT |
 
-完整的版权声明、上游链接和许可证文本见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) 与 [licenses](licenses/README.md)
+完整的版权声明、上游链接和许可证文本见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)
 
 `loader/` 目录中的 BepInEx 及其依赖保持原项目的许可证和版权声明
 
