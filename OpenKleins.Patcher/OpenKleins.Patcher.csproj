@@ -1,0 +1,100 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>netstandard2.1</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<LangVersion>latest</LangVersion>
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+		<MSBuildWarningsAsMessages>$(MSBuildWarningsAsMessages);MSB3277</MSBuildWarningsAsMessages>
+		<ReferenceGameDir Condition="'$(ReferenceGameDir)' == ''">$(OPENKLEINS_REFERENCE_GAME)</ReferenceGameDir>
+	</PropertyGroup>
+
+	<Target Name="ValidateReferenceGameDir" BeforeTargets="ResolveAssemblyReferences" Condition="'$(ReferenceGameDir)' == ''">
+		<Error Text="ReferenceGameDir is required. Pass -p:ReferenceGameDir=&lt;reference client with BepInEx/interop&gt;." />
+	</Target>
+
+	<ItemGroup>
+		<ProjectReference Include="..\OpenKleins.Client\OpenKleins.Client.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Update="lua\**\*.lua" CopyToOutputDirectory="PreserveNewest" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Reference Include="BepInEx.Core">
+			<HintPath>..\loader\BepInEx\core\BepInEx.Core.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="BepInEx.Unity.IL2CPP">
+			<HintPath>..\loader\BepInEx\core\BepInEx.Unity.IL2CPP.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="BepInEx.Unity.Common">
+			<HintPath>..\loader\BepInEx\core\BepInEx.Unity.Common.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="0Harmony">
+			<HintPath>..\loader\BepInEx\core\0Harmony.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="Il2CppInterop.Runtime">
+			<HintPath>..\loader\BepInEx\core\Il2CppInterop.Runtime.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="Assembly-CSharp">
+			<HintPath>$(ReferenceGameDir)\BepInEx\interop\Assembly-CSharp.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="Il2Cppmscorlib">
+			<HintPath>$(ReferenceGameDir)\BepInEx\interop\Il2Cppmscorlib.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="Il2CppSystem">
+			<HintPath>$(ReferenceGameDir)\BepInEx\interop\Il2CppSystem.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="UnityEngine.CoreModule">
+			<HintPath>$(ReferenceGameDir)\BepInEx\interop\UnityEngine.CoreModule.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="UnityEngine.UI">
+			<HintPath>$(ReferenceGameDir)\BepInEx\interop\UnityEngine.UI.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="BestHTTP">
+			<HintPath>$(ReferenceGameDir)\BepInEx\interop\BestHTTP.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+	</ItemGroup>
+
+</Project>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

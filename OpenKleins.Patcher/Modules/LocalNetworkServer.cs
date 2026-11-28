@@ -1,0 +1,304 @@
+namespace OpenKleins.Patcher.Modules
+{
+    /// <summary>
+    /// 游戏本体的平台 HTTP 和业务 TCP 本地替身
+    /// 平台请求返回最小配置, 业务端口只负责让游戏建立连接
+    /// </summary>
+    internal sealed class LocalNetworkServer : IDisposable
+    {
+        private readonly Action<string> log;
+        private TcpListener? http;
+        private TcpListener? business;
+        private volatile bool running;
+
+        public LocalNetworkServer(Action<string> log)
+        {
+            this.log = log;
+        }
+
+        public void Start()
+        {
+            running = true;
+            StartHttp();
+            StartBusiness();
+        }
+
+        public void Dispose()
+        {
+            running = false;
+            try
+            {
+                http?.Stop();
+            }
+            catch (Exception)
+            {
+            }
+
+            try
+            {
+                business?.Stop();
+            }
+            catch (Exception)
+            {
+            }
+        }
+
+        private void StartHttp()
+        {
+            try
+            {
+                http = new TcpListener(IPAddress.Loopback, 10300);
+                http.Start();
+                var thread = new Thread(HttpLoop)
+                {
+                    IsBackground = true,
+                    Name = "OpenKleins.LocalHttp"
+                };
+                thread.Start();
+                log("local platform http listening on 10300");
+            }
+            catch (Exception ex)
+            {
+                log("local platform http failed, " + ex.Message);
+            }
+        }
+
+        private void StartBusiness()
+        {
+            try
+            {
+                business = new TcpListener(IPAddress.Loopback, 10301);
+                business.Start();
+                var thread = new Thread(BusinessLoop)
+                {
+                    IsBackground = true,
+                    Name = "OpenKleins.LocalBusiness"
+                };
+                thread.Start();
+                log("local business tcp listening on 10301");
+            }
+            catch (Exception ex)
+            {
+                log("local business tcp failed, " + ex.Message);
+            }
+        }
+
+        private void HttpLoop()
+        {
+            while (running)
+            {
+                TcpClient? client = null;
+                try
+                {
+                    client = http!.AcceptTcpClient();
+                    ThreadPool.QueueUserWorkItem(_ => HandleHttp(client!));
+                }
+                catch (Exception)
+                {
+                    if (!running)
+                    {
+                        return;
+                    }
+
+                    client?.Close();
+                }
+            }
+        }
+
+        private void BusinessLoop()
+        {
+            while (running)
+            {
+                TcpClient? client = null;
+                try
+                {
+                    client = business!.AcceptTcpClient();
+                    ThreadPool.QueueUserWorkItem(_ => HoldBusiness(client!));
+                }
+                catch (Exception)
+                {
+                    if (!running)
+                    {
+                        return;
+                    }
+
+                    client?.Close();
+                }
+            }
+        }
+
+        private static void HoldBusiness(TcpClient client)
+        {
+            try
+            {
+                using (client)
+                using (var stream = client.GetStream())
+                {
+                    var buffer = new byte[4096];
+                    while (stream.Read(buffer, 0, buffer.Length) > 0)
+                    {
+                    }
+                }
+            }
+            catch (Exception)
+            {
+            }
+        }
+
+        private void HandleHttp(TcpClient client)
+        {
+            try
+            {
+                using (client)
+                using (var stream = client.GetStream())
+                {
+                    var request = ReadRequest(stream);
+                    var path = GetPath(request);
+                    log("http " + path);
+                    var body = BuildResponse(path);
+                    var bytes = Encoding.UTF8.GetBytes(body);
+                    log("http response " + path + " " + bytes.Length);
+                    var header = "HTTP/1.1 200 OK\r\n"
+                        + "Date: " + DateTime.UtcNow.ToString("R", CultureInfo.InvariantCulture) + "\r\n"
+                        + "Content-Type: application/json\r\n"
+                        + "Content-Length: " + bytes.Length + "\r\n"
+                        + "Connection: close\r\n\r\n";
+                    var headerBytes = Encoding.ASCII.GetBytes(header);
+                    stream.Write(headerBytes, 0, headerBytes.Length);
+                    stream.Write(bytes, 0, bytes.Length);
+                    stream.Flush();
+                }
+            }
+            catch (Exception)
+            {
+            }
+        }
+
+        private static string ReadRequest(NetworkStream stream)
+        {
+            var buffer = new byte[65536];
+            var total = 0;
+            var headerEnd = -1;
+            while (total < buffer.Length)
+            {
+                var read = stream.Read(buffer, total, buffer.Length - total);
+                if (read <= 0)
+                {
+                    break;
+                }
+
+                total += read;
+                var text = Encoding.ASCII.GetString(buffer, 0, total);
+                headerEnd = text.IndexOf("\r\n\r\n", StringComparison.Ordinal);
+                if (headerEnd >= 0)
+                {
+                    break;
+                }
+            }
+
+            if (headerEnd < 0)
+            {
+                return Encoding.ASCII.GetString(buffer, 0, total);
+            }
+
+            var headers = Encoding.ASCII.GetString(buffer, 0, headerEnd);
+            var contentLength = 0;
+            foreach (var line in headers.Split(new[] { "\r\n" }, StringSplitOptions.None))
+            {
+                if (line.StartsWith("Content-Length:", StringComparison.OrdinalIgnoreCase))
+                {
+                    int.TryParse(line.Substring("Content-Length:".Length).Trim(), out contentLength);
+                }
+            }
+
+            var expected = headerEnd + 4 + contentLength;
+            while (total < expected && total < buffer.Length)
+            {
+                var read = stream.Read(buffer, total, expected - total);
+                if (read <= 0)
+                {
+                    break;
+                }
+
+                total += read;
+            }
+
+            return Encoding.ASCII.GetString(buffer, 0, total);
+        }
+
+        private static string GetPath(string request)
+        {
+            var firstLine = request.Split(new[] { "\r\n" }, StringSplitOptions.None)[0];
+            var parts = firstLine.Split(' ');
+            if (parts.Length < 2)
+            {
+                return "/";
+            }
+
+            var path = parts[1];
+            var query = path.IndexOf('?');
+            return query >= 0 ? path.Substring(0, query) : path;
+        }
+
+        internal static string BuildResponse(string path)
+        {
+            if (path.IndexOf("baseapi/v1/config", StringComparison.Ordinal) >= 0)
+            {
+                return "{\"code\":0,\"msg\":\"ok\",\"data\":" + BuildPlatformConfig() + "}";
+            }
+
+            if (path.IndexOf("baseapi/v1/update", StringComparison.Ordinal) >= 0
+                || path.IndexOf("baseapi/v1/getResVer", StringComparison.Ordinal) >= 0)
+            {
+                return "{\"code\":0,\"msg\":\"ok\",\"data\":{"
+                    + "\"updateType\":\"res\",\"updateList\":[],"
+                    + "\"resUrl\":\"http://127.0.0.1:10300/res/\",\"bin\":\"\"}}";
+            }
+
+            if (path.IndexOf("acc/api/acc/v1/thirdLogin", StringComparison.Ordinal) >= 0
+                || path.IndexOf("acc/api/acc/v1/login", StringComparison.Ordinal) >= 0)
+            {
+                return "{\"code\":0,\"msg\":\"ok\",\"data\":{"
+                    + "\"userId\":20210204,\"token\":\"openkleins\","
+                    + "\"logOffTime\":0,\"isVirtual\":0,\"index\":0}}";
+            }
+
+            if (path.IndexOf("notice/api/notice/v1/getMaintainNotice", StringComparison.Ordinal) >= 0)
+            {
+                return "{\"code\":0,\"msg\":\"ok\",\"data\":{\"id\":0}}";
+            }
+
+            if (path.IndexOf("notice/api/notice/v1/getGeneralNotice", StringComparison.Ordinal) >= 0)
+            {
+                return "{\"code\":0,\"msg\":\"ok\",\"data\":[]}";
+            }
+
+            return "{\"code\":0,\"msg\":\"ok\",\"data\":{}}";
+        }
+
+        internal static string BuildPlatformConfig()
+        {
+            return "{"
+                + "\"env\":2,\"envName\":\"release\","
+                + "\"accUri\":\"http://127.0.0.1:10300/acc\","
+                + "\"idcardUri\":\"http://127.0.0.1:10300/idcard\","
+                + "\"noticeUri\":\"http://127.0.0.1:10300/notice\","
+                + "\"noticeWebUri\":\"http://127.0.0.1:10300/noticeweb\","
+                + "\"serviceUri\":\"http://127.0.0.1:10300/service\","
+                + "\"exchangeUri\":\"http://127.0.0.1:10300/exchange\","
+                + "\"logUri\":\"http://127.0.0.1:10300/log\","
+                + "\"orderUri\":\"http://127.0.0.1:10300/order\","
+                + "\"partUri\":\"http://127.0.0.1:10300/part\","
+                + "\"gameServerUri\":[{\"serverId\":1,\"serverName\":\"OpenKleins\",\"ip\":\"127.0.0.1\",\"port\":10301}]"
+                + "}";
+        }
+    }
+}
+
+
+
+
+
+
+
+
