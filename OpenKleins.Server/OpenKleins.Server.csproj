@@ -1,0 +1,61 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<LangVersion>latest</LangVersion>
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<PublishAot>true</PublishAot>
+		<PublishRelease>true</PublishRelease>
+		<PublishTrimmed>true</PublishTrimmed>
+		<TrimMode>full</TrimMode>
+		<OutputType>Exe</OutputType>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+		<HotReloadEnabled>true</HotReloadEnabled>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)' == 'Release'">
+		<IlcGenerateStackTraceData>false</IlcGenerateStackTraceData>
+		<IlcGenerateCompleteTypeMetadata>false</IlcGenerateCompleteTypeMetadata>
+		<IlcScanReflection>false</IlcScanReflection>
+		<IlcTrimMetadata>true</IlcTrimMetadata>
+		<InvariantGlobalization>true</InvariantGlobalization>
+		<MetadataUpdaterSupport>false</MetadataUpdaterSupport>
+		<DebuggerSupport>false</DebuggerSupport>
+		<DebugSymbols>false</DebugSymbols>
+		<DebugType>none</DebugType>
+		<StripSymbols>true</StripSymbols>
+		<StackTraceSupport>true</StackTraceSupport>
+		<TrimmerRemoveSymbols>true</TrimmerRemoveSymbols>
+		<EventSourceSupport>false</EventSourceSupport>
+		<MetricsSupport>false</MetricsSupport>
+		<UseSystemResourceKeys>true</UseSystemResourceKeys>
+		<HotReloadEnabled>false</HotReloadEnabled>
+		<HttpActivityPropagationSupport>false</HttpActivityPropagationSupport>
+		<XmlResolverIsNetworkingEnabledByDefault>false</XmlResolverIsNetworkingEnabledByDefault>
+		<EnableUnsafeBinaryFormatterSerialization>false</EnableUnsafeBinaryFormatterSerialization>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<NuGetAuditSuppress Include="https://github.com/advisories/GHSA-p3jp-9v83-76w9" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\OpenKleins.Model\OpenKleins.Model.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="LiteNetLib" Version="2.1.5" />
+		<PackageReference Include="MessagePack" Version="3.1.12" />
+		<PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.0" />
+		<PackageReference Include="Serilog" Version="4.4.0" />
+		<PackageReference Include="Serilog.Sinks.Console" Version="6.1.1" />
+		<PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
+	</ItemGroup>
+
+</Project>
