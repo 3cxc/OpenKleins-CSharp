@@ -1,0 +1,27 @@
+BepInEx and bundled runtime components
+
+BepInEx is loaded from the loader directory and is distributed together
+with its runtime dependencies. BepInEx is licensed under the GNU Lesser
+General Public License 2.1.
+
+Upstream project and source:
+
+    https://github.com/BepInEx/BepInEx
+
+BepInEx bundles or depends on additional components, including:
+
+    HarmonyX                  MIT
+    Il2CppInterop             LGPL-2.1
+    Cpp2IL                    see upstream
+    AsmResolver               MIT
+    Mono.Cecil                MIT
+    MonoMod                   see upstream
+    Iced                      MIT
+    Gee.External.Capstone     see upstream
+    Doorstop                  see upstream
+
+The exact versions and notices should be taken from the upstream BepInEx
+distribution that produced the files in loader/BepInEx.
+
+The BepInEx binaries in this repository are upstream builds and have not
+been modified by OpenKleins-CSharp.

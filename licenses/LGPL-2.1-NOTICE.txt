@@ -1,0 +1,28 @@
+GNU Lesser General Public License
+Version 2.1, February 1999
+
+This project distributes unmodified LGPL-2.1 components as part of the
+BepInEx loader and the IL2CPP runtime support.
+
+The complete, canonical license text is published by the Free Software
+Foundation at:
+
+    https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt
+
+A copy of the license is included in this directory as LGPL-2.1.txt and
+should be kept with every binary distribution of these components.
+
+Corresponding source code:
+
+    BepInEx:
+    https://github.com/BepInEx/BepInEx
+
+    Il2CppInterop:
+    https://github.com/BepInEx/Il2CppInterop
+
+The distributed binaries are the upstream builds and have not been modified
+by OpenKleins-CSharp.
+
+If you redistribute these binaries, you must also comply with the LGPL
+requirements for source code availability and for allowing users to replace
+or relink the LGPL-covered libraries.
