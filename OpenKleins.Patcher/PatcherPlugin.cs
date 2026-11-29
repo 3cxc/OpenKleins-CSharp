@@ -4,7 +4,7 @@ using OpenKleins.Patcher.Modules;
 
 namespace OpenKleins.Patcher
 {
-    [BepInPlugin("openkleins.patcher", "OpenKleins.Patcher", "0.3.3")]
+    [BepInPlugin("openkleins.patcher", "OpenKleins.Patcher", "0.2.0")]
     public sealed class PatcherPlugin : BasePlugin
     {
         private const int FirstChanceSampleLimit = 3;
