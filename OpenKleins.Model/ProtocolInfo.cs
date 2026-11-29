@@ -7,8 +7,6 @@ namespace OpenKleins.Model
     {
         public const int ProtocolVersion = 1;
 
-        public const string ServerVersion = "0.1.0";
-
         public const string ConnectionKey = "OpenKleins";
     }
 }

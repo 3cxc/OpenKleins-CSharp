@@ -26,9 +26,12 @@ namespace OpenKleins.Client.Packets.Abstract
                 {
                     if (!helloDone)
                     {
+                        var version = typeof(NetworkClient).Assembly.GetName().Version
+                            ?? throw new InvalidOperationException("Assembly version is not defined.");
+
                         var hello = new HelloRequestPacket
                         {
-                            ClientVersion = "0.1.0",
+                            ClientVersion = version.ToString(),
                             Channel = "steam",
                             ProtocolVersion = ProtocolInfo.ProtocolVersion
                         };

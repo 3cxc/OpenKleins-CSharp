@@ -19,7 +19,10 @@ namespace OpenKleins.Server.Model.Packets
 
         protected override void Handle(HelloRequestPacket packet, int peerId)
         {
-            if (packet.ProtocolVersion != ProtocolInfo.ProtocolVersion)
+            var version = typeof(Program).Assembly.GetName().Version
+                ?? throw new InvalidOperationException("Assembly version is not defined.");
+
+            if (packet.ProtocolVersion != ProtocolInfo.ProtocolVersion || packet.ClientVersion != version.ToString())
             {
                 Send(peerId, new ErrorPacket { Code = 409, Message = "protocol version mismatch" });
                 return;
@@ -27,7 +30,7 @@ namespace OpenKleins.Server.Model.Packets
 
             Send(peerId, new HelloResponsePacket
             {
-                ServerVersion = ProtocolInfo.ServerVersion,
+                ServerVersion = version.ToString(),
                 ProtocolVersion = ProtocolInfo.ProtocolVersion,
                 Channel = resources.Channel
             });
