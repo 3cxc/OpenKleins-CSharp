@@ -69,7 +69,6 @@ namespace OpenKleins.Server.Service
             _handler.Register<SetSkinRequestPacket>(SetSkinRequestPacketProcessor.CreateHandler(new SetSkinRequestPacketProcessor(network, _data)));
             _handler.Register<AdminRequestPacket>(AdminRequestPacketProcessor.CreateHandler(new AdminRequestPacketProcessor(network, _data)));
             _handler.Register<ConfigSnapshotPacket>(ConfigSnapshotPacketProcessor.CreateHandler(new ConfigSnapshotPacketProcessor(network, _resources, _data)));
-            _handler.Register<PingRequestPacket>(PingRequestPacketProcessor.CreateHandler(new PingRequestPacketProcessor(network)));
 
             if (!_resources.IsEmpty)
             {

@@ -5,7 +5,7 @@ namespace OpenKleins.Model
     /// </summary>
     public static class ProtocolInfo
     {
-        public const int ProtocolVersion = 1;
+        public const int ProtocolVersion = 2;
 
         public const string ProjectName = "OpenKleins";
     }
