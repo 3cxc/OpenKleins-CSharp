@@ -37,9 +37,9 @@ namespace OpenKleins.Server.Service
             }
         }
 
-        public int ConnectedPeers
+        public bool HasSession
         {
-            get { return Volatile.Read(ref connectedPeers); }
+            get { return Volatile.Read(ref connectedPeers) > 0; }
         }
 
         public DateTimeOffset? LastSaveAt
@@ -108,7 +108,7 @@ namespace OpenKleins.Server.Service
             var uptime = DateTimeOffset.UtcNow - StartedAt;
             var lastSave = LastSaveAt;
             var saveText = lastSave.HasValue ? lastSave.Value.ToString("HH:mm:ss") : "never";
-            return "uptime " + uptime.ToString(@"hh\:mm\:ss") + ", peers " + ConnectedPeers + ", last save " + saveText;
+            return "uptime " + uptime.ToString(@"hh\:mm\:ss") + ", peer connected: " + HasSession + ", last save " + saveText;
         }
 
         public Task StartAsync(CancellationToken cancellationToken) => Task.CompletedTask;

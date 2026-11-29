@@ -51,7 +51,7 @@ namespace OpenKleins.Server.Service
                     ipv4 = address;
             }
 
-            Log.Print($"[Network] Listening on port {port}, max connections: {network.MaxConnections}.");
+            Log.Print($"[Network] Listening on port {port}.");
             if (!network.StartServer(port, ipv4, ipv6))
                 throw new InvalidOperationException($"[Network] Invalid port: {port}");
 
@@ -119,7 +119,6 @@ namespace OpenKleins.Server.Service
     {
         private readonly NetManager _netManager;
         private readonly Dictionary<int, NetPeer> _peers = new();
-        private readonly int _maxConnections;
 
         public event Action<int>? PeerConnected;
         public event Action<int, DisconnectInfo>? PeerDisconnected;
@@ -128,10 +127,8 @@ namespace OpenKleins.Server.Service
         public bool IsRunning { get; private set; }
         public int MaxConnections { get; }
 
-        public NetworkManager(int maxConnections = 2048)
+        public NetworkManager()
         {
-            _maxConnections = maxConnections;
-            MaxConnections = maxConnections;
             _netManager = new NetManager(this)
             {
                 AutoRecycle = true,
@@ -195,7 +192,7 @@ namespace OpenKleins.Server.Service
 
         void INetEventListener.OnConnectionRequest(ConnectionRequest request)
         {
-            if (_peers.Count >= _maxConnections)
+            if (_peers.Count >= 1)
             {
                 request.Reject();
                 return;
