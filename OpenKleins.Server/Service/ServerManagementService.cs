@@ -7,7 +7,7 @@ namespace OpenKleins.Server.Service
     /// <summary>
     /// 服务端进程生命周期服务
     /// </summary>
-    internal sealed class ServersManagementService : BackgroundService
+    internal sealed class ServerManagementService : BackgroundService
     {
         private readonly IHostApplicationLifetime lifetime;
         private readonly StatusService status;
@@ -15,7 +15,7 @@ namespace OpenKleins.Server.Service
         private readonly LiteNetLibServerService network;
         private readonly ServerLoadingProgressService progress;
 
-        public ServersManagementService(
+        public ServerManagementService(
             IHostApplicationLifetime lifetime,
             StatusService status,
             CommandService commands,

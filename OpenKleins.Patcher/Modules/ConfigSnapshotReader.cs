@@ -2,11 +2,6 @@ namespace OpenKleins.Patcher.Modules
 {
     internal static class ConfigSnapshotReader
     {
-        public static ConfigSnapshot Read(string path)
-        {
-            return ReadJson(File.ReadAllText(path));
-        }
-
         public static ConfigSnapshot ReadJson(string json)
         {
             var root = JsonMapper.ToObject<JsonData>(json);

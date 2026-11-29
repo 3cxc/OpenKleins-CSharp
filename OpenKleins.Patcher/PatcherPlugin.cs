@@ -54,7 +54,7 @@ namespace OpenKleins.Patcher
             unityLog = DelegateSupport.ConvertDelegate<Application.LogCallback>(new Action<string, string, LogType>(OnUnityLog));
             Application.add_logMessageReceived(unityLog);
             running = true;
-            InstallHooks(false);
+            InstallHooks();
             refresher = new Thread(RefreshLoop)
             {
                 IsBackground = true,
@@ -130,29 +130,23 @@ namespace OpenKleins.Patcher
             }
         }
 
-        private void InstallHooks(bool reapply)
+        private void InstallHooks()
         {
             try
             {
                 harmony ??= new Harmony("openkleins.patcher.hijack");
-                if (reapply)
-                {
-                    harmony.UnpatchSelf();
-                }
 
                 harmony.PatchAll(typeof(BusinessSendHook));
                 harmony.PatchAll(typeof(PlatformRequestHook));
                 harmony.PatchAll(typeof(WebRequestHook));
                 harmony.PatchAll(typeof(PlatformUrlHook));
                 harmony.PatchAll(typeof(LogGuardHook));
-                if (!reapply)
-                {
-                    Log.LogInfo("business network hook installed");
-                    Log.LogInfo("platform request hook installed");
-                    Log.LogInfo("web request hook installed");
-                    Log.LogInfo("platform url hook installed");
-                    Log.LogInfo("log guard hook installed");
-                }
+
+                Log.LogInfo("business network hook installed");
+                Log.LogInfo("platform request hook installed");
+                Log.LogInfo("web request hook installed");
+                Log.LogInfo("platform url hook installed");
+                Log.LogInfo("log guard hook installed");
             }
             catch (Exception ex)
             {

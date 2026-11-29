@@ -38,7 +38,7 @@ namespace OpenKleins.Server.Service.Core
 
             foreach (var service in _hostedServices)
             {
-                if (service is ServersManagementService)
+                if (service is ServerManagementService)
                 {
                     _ = Task.Run(() => service.StartAsync(cancellationToken));
                     continue;

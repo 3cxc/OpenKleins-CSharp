@@ -2,7 +2,7 @@ namespace OpenKleins.Server.Model.Logging
 {
     public static class Log
     {
-        public static ILogWriter? Writer { get; set; }
+        public static ServerLogWriter? Writer { get; set; }
 
         public static void Debug(string message)
         {

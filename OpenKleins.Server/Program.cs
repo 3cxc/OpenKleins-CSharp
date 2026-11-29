@@ -44,8 +44,8 @@ namespace OpenKleins.Server
             var services = new ServiceCollection();
             services.AddSingleton(options);
             services.AddSingleton<IHostApplicationLifetime>(lifetime);
-            services.AddSingleton<StatusService>(_ => new StatusService());
-            services.AddSingleton<ServerLoadingProgressService>(_ => new ServerLoadingProgressService());
+            services.AddSingleton<StatusService>(_ => new());
+            services.AddSingleton<ServerLoadingProgressService>(_ => new());
             services.AddSingleton<SaveService>(sp => new(
                 sp.GetRequiredService<ServerLaunchOptions>()));
             services.AddSingleton<GameResourceLoaderService>(sp => new(
@@ -72,13 +72,13 @@ namespace OpenKleins.Server
             services.AddSingleton<IHostedService>(sp => sp.GetRequiredService<LiteNetLibServerService>());
             services.AddSingleton<IHostedService>(sp => sp.GetRequiredService<CommandService>());
             services.AddSingleton<IHostedService>(sp => sp.GetRequiredService<ConsoleInputService>());
-            services.AddSingleton<ServersManagementService>(sp => new(
+            services.AddSingleton<ServerManagementService>(sp => new(
                 sp.GetRequiredService<IHostApplicationLifetime>(),
                 sp.GetRequiredService<StatusService>(),
                 sp.GetRequiredService<CommandService>(),
                 sp.GetRequiredService<LiteNetLibServerService>(),
                 sp.GetRequiredService<ServerLoadingProgressService>()));
-            services.AddSingleton<IHostedService>(sp => sp.GetRequiredService<ServersManagementService>());
+            services.AddSingleton<IHostedService>(sp => sp.GetRequiredService<ServerManagementService>());
             var provider = services.BuildServiceProvider(new ServiceProviderOptions
             {
                 ValidateOnBuild = false,

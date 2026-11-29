@@ -23,14 +23,6 @@ namespace OpenKleins.Model.Packets.Processor
         }
 
         /// <summary>
-        /// 移除某个数据包的处理器
-        /// </summary>
-        public void Unregister<T>() where T : Packet
-        {
-            handlers.TryRemove(typeof(T), out _);
-        }
-
-        /// <summary>
         /// 接收一个数据包，并根据其类型分发给已注册的处理器
         /// </summary>
         /// <param name="packet">接收到的数据包</param>
@@ -58,12 +50,6 @@ namespace OpenKleins.Model.Packets.Processor
         public int GetPacketHandlers()
         {
             return handlers.Count;
-        }
-
-        // 清空所有处理器
-        public void Clear()
-        {
-            handlers.Clear();
         }
     }
 }

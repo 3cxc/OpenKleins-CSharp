@@ -7,7 +7,7 @@ namespace OpenKleins.Server.Model.Logging
     /// <summary>
     /// 服务器日志记录器
     /// </summary>
-    public class ServerLogWriter : ILogWriter
+    public class ServerLogWriter
     {
         private readonly ILogger _logger;
 

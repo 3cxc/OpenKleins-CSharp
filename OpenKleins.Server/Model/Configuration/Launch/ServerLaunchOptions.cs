@@ -74,24 +74,7 @@ namespace OpenKleins.Server.Model.Configuration.Launch
             };
         }
 
-        private static bool IsSafeChannel(string value)
-        {
-            if (string.IsNullOrWhiteSpace(value) || value == "." || value == "..")
-            {
-                return false;
-            }
-
-            for (var i = 0; i < value.Length; i++)
-            {
-                var c = value[i];
-                if (!char.IsLetterOrDigit(c) && c != '_' && c != '-' && c != '.')
-                {
-                    return false;
-                }
-            }
-
-            return true;
-        }
+        private static bool IsSafeChannel(string value) => value == "steam";
 
         private static string TakeValue(string[] args, ref int index, string name)
         {
