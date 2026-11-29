@@ -8,12 +8,12 @@ namespace OpenKleins.Patcher.Hijack
     [HarmonyPatch]
     internal static class PlatformRequestHook
     {
-        public static Action<string>? Log { get; set; }
+        public static IPatcherLog? Log { get; set; }
 
         [HarmonyPatch(typeof(BasePlatform), "RequestConfig", new Type[] { typeof(Il2CppSystem.Action<int, int, string>) })]
         private static bool PrefixConfig(Il2CppSystem.Action<int, int, string> done)
         {
-            Log?.Invoke("platform config hooked");
+            Log?.Debug("[Hooks] platform-config intercepted.");
             done?.Invoke(0, 200, LocalNetworkServer.BuildResponse("baseapi/v1/config"));
             return false;
         }
@@ -21,7 +21,7 @@ namespace OpenKleins.Patcher.Hijack
         [HarmonyPatch(typeof(BasePlatform), "RequestUpdate", new Type[] { typeof(Il2CppSystem.Action<int, int, string>) })]
         private static bool PrefixUpdate(Il2CppSystem.Action<int, int, string> done)
         {
-            Log?.Invoke("platform update hooked");
+            Log?.Debug("[Hooks] platform-update intercepted.");
             done?.Invoke(0, 200, LocalNetworkServer.BuildResponse("baseapi/v1/update"));
             return false;
         }
@@ -31,7 +31,7 @@ namespace OpenKleins.Patcher.Hijack
         {
             if (url.IndexOf("baseapi/v1/config", StringComparison.Ordinal) >= 0)
             {
-                Log?.Invoke("platform config request hooked");
+                Log?.Debug("[Hooks] platform-config request intercepted.");
                 done?.Invoke(0, 200, LocalNetworkServer.BuildResponse("baseapi/v1/config"));
                 return false;
             }
@@ -39,14 +39,14 @@ namespace OpenKleins.Patcher.Hijack
             if (url.IndexOf("baseapi/v1/update", StringComparison.Ordinal) >= 0
                 || url.IndexOf("baseapi/v1/getResVer", StringComparison.Ordinal) >= 0)
             {
-                Log?.Invoke("platform update request hooked");
+                Log?.Debug("[Hooks] platform-update request intercepted.");
                 done?.Invoke(0, 200, LocalNetworkServer.BuildResponse("baseapi/v1/update"));
                 return false;
             }
 
             if (url.IndexOf("acc/api/acc/v1/login", StringComparison.Ordinal) >= 0)
             {
-                Log?.Invoke("platform account hooked");
+                Log?.Debug("[Hooks] platform-account intercepted.");
                 done?.Invoke(0, 200, LocalNetworkServer.BuildResponse("acc/api/acc/v1/login"));
                 return false;
             }

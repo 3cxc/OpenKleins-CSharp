@@ -6,14 +6,14 @@ namespace OpenKleins.Patcher.Modules
 
         private readonly GameBridge bridge;
         private readonly LuaPatchLoader lua;
-        private readonly Action<string> log;
+        private readonly IPatcherLog log;
         private DateTime nextAttempt;
         private int attempts;
         private volatile bool running;
         private volatile bool done;
         private volatile bool enabled;
 
-        public ConfigExporter(GameBridge bridge, LuaPatchLoader lua, Action<string> log)
+        public ConfigExporter(GameBridge bridge, LuaPatchLoader lua, IPatcherLog log)
         {
             this.bridge = bridge;
             this.lua = lua;
@@ -57,7 +57,7 @@ namespace OpenKleins.Patcher.Modules
             if (enabled && !done && attempts >= MaxAttempts)
             {
                 done = true;
-                log("config export gave up after " + MaxAttempts + " attempt(s)");
+                log.Warn($"[Config] export gave up attempts: {MaxAttempts}.");
                 return;
             }
 
@@ -103,29 +103,29 @@ namespace OpenKleins.Patcher.Modules
                 var result = lua.RunConfigExport();
                 if (string.IsNullOrEmpty(result) || result[0] != '{')
                 {
-                    log("config export lua result: " + (result ?? "<null>"));
+                    log.Warn($"[Config] export rejected result: {LogFields.Quote(result)}.");
                     return;
                 }
 
                 var snapshot = ConfigSnapshotReader.ReadJson(result);
                 if (snapshot.Tables.Length == 0)
                 {
-                    log("config export contains no tables");
+                    log.Warn("[Config] export produced no tables.");
                     return;
                 }
 
                 if (!bridge.SendConfigSnapshot(snapshot))
                 {
-                    log("config export waiting for server link");
+                    log.Debug("[Config] export waiting for server link.");
                     return;
                 }
 
                 done = true;
-                log("config export sent: " + snapshot.Tables.Length + " table(s), " + result.Length + " chars");
+                log.Info($"[Config] export sent (tables={snapshot.Tables.Length} chars={result.Length}).");
             }
             catch (Exception ex)
             {
-                log("config export failed: " + ex.Message);
+                log.Error($"[Config] export failed: {LogFields.Err(ex)}", ex);
             }
             finally
             {

@@ -4,10 +4,12 @@ namespace OpenKleins.Server.Model.Logging
     {
         public static ServerLogWriter? Writer { get; set; }
 
+#if DEBUG
         public static void Debug(string message)
         {
             Writer?.WriteDebug(message);
         }
+#endif
 
         public static void Print(string message)
         {

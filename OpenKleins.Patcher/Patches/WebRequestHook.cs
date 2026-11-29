@@ -8,7 +8,7 @@ namespace OpenKleins.Patcher.Hijack
     [HarmonyPatch]
     internal static class WebRequestHook
     {
-        public static Action<string>? Log { get; set; }
+        public static IPatcherLog? Log { get; set; }
 
         [HarmonyPatch(typeof(WebRequests), "PostCallWithSignAsync", new Type[]
         {
@@ -25,7 +25,7 @@ namespace OpenKleins.Patcher.Hijack
                 return true;
             }
 
-            Log?.Invoke("web request hooked " + url);
+            Log?.Debug($"[Hooks] web intercepted url: {LogFields.Quote(url)}");
             done?.Invoke(0, 200, body);
             return false;
         }
@@ -44,7 +44,7 @@ namespace OpenKleins.Patcher.Hijack
                 return true;
             }
 
-            Log?.Invoke("web request hooked " + url);
+            Log?.Debug($"[Hooks] web intercepted url: {LogFields.Quote(url)}");
             done?.Invoke(0, 200, body);
             return false;
         }

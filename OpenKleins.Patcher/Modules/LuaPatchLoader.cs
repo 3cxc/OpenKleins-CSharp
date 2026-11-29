@@ -5,10 +5,10 @@ namespace OpenKleins.Patcher.Modules
     /// </summary>
     internal sealed class LuaPatchLoader
     {
-        private readonly Action<string> log;
+        private readonly IPatcherLog log;
         private readonly string luaRoot;
 
-        public LuaPatchLoader(Action<string> log)
+        public LuaPatchLoader(IPatcherLog log)
         {
             this.log = log;
             var pluginDirectory = Path.GetDirectoryName(typeof(LuaPatchLoader).Assembly.Location)!;
@@ -23,7 +23,7 @@ namespace OpenKleins.Patcher.Modules
             var directory = Path.Combine(luaRoot, "patches");
             if (!Directory.Exists(directory))
             {
-                log("lua patch directory missing: " + directory);
+                log.Warn($"[Lua] patch-dir missing: {LogFields.Quote(directory)}.");
                 return false;
             }
 
@@ -31,24 +31,30 @@ namespace OpenKleins.Patcher.Modules
             Array.Sort(files, StringComparer.Ordinal);
             if (files.Length == 0)
             {
-                log("no lua runtime patches found");
+                log.Warn($"[Lua] no patches: {LogFields.Quote(directory)}.");
                 return false;
             }
 
             var allApplied = true;
+            var appliedCount = 0;
             for (var i = 0; i < files.Length; i++)
             {
                 var path = files[i];
                 var name = Path.GetFileName(path);
                 var result = ExecuteFile(path, "OpenKleinsPatch:" + name);
-                if (result != "applied" && result != "already applied")
+                if (result == "applied" || result == "already applied")
+                {
+                    appliedCount++;
+                }
+                else
                 {
                     allApplied = false;
                 }
 
-                log("lua patch [" + name + "]: " + (result ?? "<null>"));
+                log.Debug($"[Lua] patch name: {LogFields.Quote(name)} (result={LogFields.Quote(result)}).");
             }
 
+            log.Info($"[Lua] patches total: {files.Length}, applied: {appliedCount}, failed: {files.Length - appliedCount}.");
             return allApplied;
         }
 
@@ -60,7 +66,7 @@ namespace OpenKleins.Patcher.Modules
             var path = Path.Combine(luaRoot, "config", "export.lua");
             if (!File.Exists(path))
             {
-                log("lua config export missing: " + path);
+                log.Warn($"[Lua] config-export script missing: {LogFields.Quote(path)}.");
                 return null;
             }
 
@@ -81,7 +87,7 @@ namespace OpenKleins.Patcher.Modules
             }
             catch (Exception ex)
             {
-                log("lua patch failed [" + Path.GetFileName(path) + "]: " + ex.Message);
+                log.Error($"[Lua] patch failed name: {LogFields.Quote(Path.GetFileName(path))} {LogFields.Err(ex)}.", ex);
                 return null;
             }
         }

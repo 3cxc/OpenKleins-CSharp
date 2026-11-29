@@ -45,10 +45,12 @@ namespace OpenKleins.Server.Model.Logging
             _logger = configuration.CreateLogger();
         }
 
+#if DEBUG
         public void WriteDebug(string message)
         {
             _logger.Debug(message);
         }
+#endif
 
         public void WriteInformation(string message)
         {

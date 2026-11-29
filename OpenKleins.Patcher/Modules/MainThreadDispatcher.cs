@@ -8,7 +8,7 @@ namespace OpenKleins.Patcher.Modules
     internal static class MainThreadDispatcher
     {
         private static readonly ConcurrentQueue<Action> Queue = new ConcurrentQueue<Action>();
-        private static Action<string>? log;
+        private static IPatcherLog? log;
         private static volatile bool running;
         private static int started;
 
@@ -17,7 +17,7 @@ namespace OpenKleins.Patcher.Modules
             get { return running; }
         }
 
-        public static bool Start(Action<string> logger)
+        public static bool Start(IPatcherLog logger)
         {
             log = logger;
             if (Interlocked.Exchange(ref started, 1) != 0)
@@ -63,7 +63,7 @@ namespace OpenKleins.Patcher.Modules
             }
             catch (Exception ex)
             {
-                log?.Invoke("main thread dispatcher start failed, " + ex.Message);
+                log?.Warn($"[MainThread] dispatcher start failed: {LogFields.Err(ex)}.");
                 return false;
             }
         }
@@ -83,7 +83,7 @@ namespace OpenKleins.Patcher.Modules
                 }
                 catch (Exception ex)
                 {
-                    log?.Invoke("main thread action failed, " + ex.Message);
+                    log?.Error($"[MainThread] action failed: {LogFields.Err(ex)}", ex);
                 }
             }
 

@@ -6,12 +6,12 @@ namespace OpenKleins.Patcher.Modules
     /// </summary>
     internal sealed class LocalNetworkServer : IDisposable
     {
-        private readonly Action<string> log;
+        private readonly IPatcherLog log;
         private TcpListener? http;
         private TcpListener? business;
         private volatile bool running;
 
-        public LocalNetworkServer(Action<string> log)
+        public LocalNetworkServer(IPatcherLog log)
         {
             this.log = log;
         }
@@ -55,11 +55,11 @@ namespace OpenKleins.Patcher.Modules
                     Name = "OpenKleins.LocalHttp"
                 };
                 thread.Start();
-                log("local platform http listening on 10300");
+                log.Info("[LocalServer] platform-http listen 127.0.0.1:10300.");
             }
             catch (Exception ex)
             {
-                log("local platform http failed, " + ex.Message);
+                log.Warn($"[LocalServer] platform-http failed: {LogFields.Err(ex)}.");
             }
         }
 
@@ -75,11 +75,11 @@ namespace OpenKleins.Patcher.Modules
                     Name = "OpenKleins.LocalBusiness"
                 };
                 thread.Start();
-                log("local business tcp listening on 10301");
+                log.Info("[LocalServer] business-tcp listen 127.0.0.1:10301.");
             }
             catch (Exception ex)
             {
-                log("local business tcp failed, " + ex.Message);
+                log.Warn($"[LocalServer] business-tcp failed: {LogFields.Err(ex)}.");
             }
         }
 
@@ -154,10 +154,10 @@ namespace OpenKleins.Patcher.Modules
                 {
                     var request = ReadRequest(stream);
                     var path = GetPath(request);
-                    log("http " + path);
+                    log.Debug($"[LocalServer] request path: {LogFields.Quote(path)}.");
                     var body = BuildResponse(path);
                     var bytes = Encoding.UTF8.GetBytes(body);
-                    log("http response " + path + " " + bytes.Length);
+                    log.Debug($"[LocalServer] response path: {LogFields.Quote(path)} (status=200 bytes={bytes.Length}).");
                     var header = "HTTP/1.1 200 OK\r\n"
                         + "Date: " + DateTime.UtcNow.ToString("R", CultureInfo.InvariantCulture) + "\r\n"
                         + "Content-Type: application/json\r\n"

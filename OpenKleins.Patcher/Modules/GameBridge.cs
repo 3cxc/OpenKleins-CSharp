@@ -8,9 +8,14 @@ namespace OpenKleins.Patcher.Modules
     /// </summary>
     internal sealed class GameBridge : IDisposable
     {
+        private const int ConnectLogInterval = 10;
+        private const int ConnectTimeoutMs = 5000;
+        private const int ReadyTimeoutMs = 5000;
+
         private readonly string host;
         private readonly int port;
-        private readonly Action<string> log;
+        private readonly IPatcherLog log;
+        private int attempts;
         private readonly ManualResetEventSlim ready = new ManualResetEventSlim(false);
         private readonly ManualResetEventSlim reconnectRequested = new ManualResetEventSlim(false);
         private readonly ConcurrentDictionary<long, CallbackLease> leases = new ConcurrentDictionary<long, CallbackLease>();
@@ -19,7 +24,7 @@ namespace OpenKleins.Patcher.Modules
         private long nextLeaseId;
         private volatile bool running;
 
-        public GameBridge(string host, int port, Action<string> log)
+        public GameBridge(string host, int port, IPatcherLog log)
         {
             this.host = host;
             this.port = port;
@@ -65,7 +70,7 @@ namespace OpenKleins.Patcher.Modules
             }
             catch (Exception ex)
             {
-                log("config snapshot send failed, " + ex.Message);
+                log.Warn($"[Bridge] config-snapshot send failed {LogFields.Err(ex)}.");
                 return false;
             }
         }
@@ -73,7 +78,7 @@ namespace OpenKleins.Patcher.Modules
         /// <summary>
         /// 接受业务请求并立即返回 请求在后台线程完成后回到主线程回调
         /// </summary>
-        public bool TryHandle(uint cmdId, byte[] body, Network.CMsgDelegate? callback, uint seqId, out uint result)
+        public bool TryHandle(uint cmdId, byte[] body, CMsgDelegate? callback, uint seqId, out uint result)
         {
             result = seqId == 0 ? 1u : seqId;
             if (!running)
@@ -83,7 +88,7 @@ namespace OpenKleins.Patcher.Modules
 
             if (!MainThreadDispatcher.IsRunning && !MainThreadDispatcher.Start(log))
             {
-                log("main thread dispatcher is not available");
+                log.Warn("[Bridge] main-thread dispatcher unavailable.");
                 return false;
             }
 
@@ -104,9 +109,9 @@ namespace OpenKleins.Patcher.Modules
         {
             try
             {
-                if (!ready.Wait(5000))
+                if (!ready.Wait(ReadyTimeoutMs))
                 {
-                    log("game bridge not ready, cmd=" + cmdId);
+                    log.Warn($"[Bridge] not ready (cmdId={cmdId} waitedMs={ReadyTimeoutMs}).");
                     RequestReconnect();
                     PostCallback(lease, cmdId + 1, sequence, Array.Empty<byte>());
                     return;
@@ -115,7 +120,7 @@ namespace OpenKleins.Patcher.Modules
                 var current = link;
                 if (current == null || !current.IsConnected)
                 {
-                    log("game bridge link is not connected, cmd=" + cmdId);
+                    log.Warn($"[Bridge] link down (cmdId={cmdId}).");
                     RequestReconnect();
                     PostCallback(lease, cmdId + 1, sequence, Array.Empty<byte>());
                     return;
@@ -131,7 +136,7 @@ namespace OpenKleins.Patcher.Modules
                         }
                         catch (Exception ex)
                         {
-                            log("config export before login failed, " + ex.Message);
+                            log.Warn($"[Bridge] before-login export failed {LogFields.Err(ex)}");
                         }
                     });
                 }
@@ -153,14 +158,14 @@ namespace OpenKleins.Patcher.Modules
                         }
                         catch (Exception ex)
                         {
-                            log("login handling failed, " + ex.Message);
+                            log.Warn($"[Bridge] login handling failed: {LogFields.Err(ex)}.");
                         }
                     });
                 }
             }
             catch (Exception ex)
             {
-                log("game bridge failed, cmd=" + cmdId + ", " + ex.Message);
+                log.Error($"[Bridge] request failed(cmdId={cmdId} error={LogFields.Err(ex)}).", ex);
                 RequestReconnect();
                 PostCallback(lease, cmdId + 1, sequence, Array.Empty<byte>());
             }
@@ -193,7 +198,7 @@ namespace OpenKleins.Patcher.Modules
         {
             if (!MainThreadDispatcher.Post(action))
             {
-                log("main thread dispatch skipped");
+                log.Warn("[Bridge] dispatch skipped (dispatcher=stopped).");
             }
         }
 
@@ -229,7 +234,7 @@ namespace OpenKleins.Patcher.Modules
             }
             catch (Exception ex)
             {
-                log("deferred game callback failed, cmd=" + command + ", " + ex.Message);
+                log.Error($"[Bridge] callback failed (cmdId={command}): {LogFields.Err(ex)}.", ex);
             }
             finally
             {
@@ -304,26 +309,35 @@ namespace OpenKleins.Patcher.Modules
                     candidate = new NetworkClient();
                     candidate.Disconnected += () =>
                     {
-                        log("game bridge disconnected");
+                        log.Info("[Bridge] disconnected.");
                         ready.Reset();
                         disconnected.Set();
                     };
-                    candidate.Connect(host, port, 5000);
+                    candidate.Connect(host, port, ConnectTimeoutMs);
                     link = candidate;
                     reconnectRequested.Reset();
                     ready.Set();
-                    log("game bridge connected to " + host + ":" + port);
+                    log.Info($"[Bridge] connected host: {host}:{port} (attempts={attempts + 1}).");
+                    attempts = 0;
 
                     var signal = WaitHandle.WaitAny(new WaitHandle[]
                     {
                         disconnected.WaitHandle,
                         reconnectRequested.WaitHandle
                     });
-                    log(signal == 0 ? "game bridge disconnected" : "game bridge reconnect requested");
+                    log.Debug(signal == 0 ? "[Bridge] peer-closed." : "[Bridge] reconnect-requested.");
                 }
                 catch (Exception ex)
                 {
-                    log("game bridge connect failed, " + ex.Message);
+                    attempts++;
+                    if (attempts == 1 || attempts % ConnectLogInterval == 0)
+                    {
+                        log.Warn($"[Bridge] connect failed (attempt={attempts} host={host}:{port}): {LogFields.Err(ex)}.");
+                    }
+                    else
+                    {
+                        log.Debug($"[Bridge] connect failed (attempt={attempts}): {LogFields.Err(ex)}.");
+                    }
                 }
                 finally
                 {

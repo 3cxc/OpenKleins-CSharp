@@ -31,8 +31,7 @@ namespace OpenKleins.Server.Service
             handler.Register(new StopCommand(_lifetime));
             handler.Register(new HelpCommand(handler));
 
-            Log.Print("[CommandHandler] Starting command processor...");
-            Log.Print($"Registered {handler.GetAllCommands().Count()} command(s).");
+            Log.Print($"[CommandHandler] Registered {handler.GetAllCommands().Count()} command(s).");
             return Task.CompletedTask;
         }
 

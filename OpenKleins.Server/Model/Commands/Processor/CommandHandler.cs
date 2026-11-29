@@ -57,7 +57,7 @@ namespace OpenKleins.Server.Model.Commands.Processor
             string name = command.Name.ToLower();
             if (_commands.ContainsKey(name))
             {
-                Log.PrintErr($"[CommandHandler] Command {name} already exists!");
+                Log.PrintWarning($"[CommandHandler] Command {name} already exists!");
                 return;
             }
             _commands[name] = command;
@@ -67,14 +67,14 @@ namespace OpenKleins.Server.Model.Commands.Processor
                 string aliasLower = alias.ToLower();
                 if (_commands.ContainsKey(aliasLower))
                 {
-                    Log.PrintErr($"[CommandHandler] Alias {aliasLower} is already in use!");
+                    Log.PrintWarning($"[CommandHandler] Alias {aliasLower} is already in use!");
                     continue;
                 }
                 _commands[aliasLower] = command;
             }
 
 #if DEBUG
-            Log.Print($"[CommandHandler] Command {name} registered successfully.");
+            Log.Debug($"[CommandHandler] Command {name} registered successfully.");
 #endif
         }
 
