@@ -1,4 +1,5 @@
 using OpenKleins.Client.Serialization;
+using OpenKleins.Model;
 using OpenKleins.Model.DataStructures;
 using OpenKleins.Model.Packets.Client;
 using OpenKleins.Model.Serialization;
@@ -39,7 +40,7 @@ namespace OpenKleins.Tests
                 Player = new PlayerProfile
                 {
                     Id = 20210204,
-                    Name = "OpenKleins",
+                    Name = ProtocolInfo.ProjectName,
                     Level = 10,
                     Energy = 120,
                     Diamond = 1,

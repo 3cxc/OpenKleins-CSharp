@@ -1,3 +1,4 @@
+using OpenKleins.Model;
 using OpenKleins.Model.DataStructures;
 
 namespace OpenKleins.Server.Model.Configuration.Providers
@@ -20,7 +21,7 @@ namespace OpenKleins.Server.Model.Configuration.Providers
         {
             if (string.IsNullOrWhiteSpace(context.Save.Player.Name))
             {
-                context.Save.Player.Name = "OpenKleins";
+                context.Save.Player.Name = ProtocolInfo.ProjectName;
             }
 
             context.SaveGame();

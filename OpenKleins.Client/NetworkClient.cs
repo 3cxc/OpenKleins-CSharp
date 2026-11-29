@@ -77,7 +77,7 @@ namespace OpenKleins.Client
                 throw new InvalidOperationException("cannot start udp client");
             }
 
-            peer = net.Connect(host, port, ProtocolInfo.ConnectionKey);
+            peer = net.Connect(host, port, ProtocolInfo.ProjectName);
             if (peer == null)
             {
                 throw new InvalidOperationException("cannot create peer");

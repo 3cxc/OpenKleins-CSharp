@@ -1,4 +1,5 @@
 using Microsoft.Extensions.Hosting;
+using OpenKleins.Model;
 using OpenKleins.Model.DataStructures;
 using OpenKleins.Server.Model.Configuration;
 using OpenKleins.Server.Model.Configuration.Launch;
@@ -145,7 +146,7 @@ namespace OpenKleins.Server.Service
             var player = new PlayerState
             {
                 Id = 20210204,
-                Name = "OpenKleins",
+                Name = ProtocolInfo.ProjectName,
                 Level = 100,
                 Exp = 0,
                 Energy = 120,
