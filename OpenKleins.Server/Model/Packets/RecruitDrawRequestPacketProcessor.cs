@@ -13,9 +13,9 @@ namespace OpenKleins.Server.Model.Packets
         {
         }
 
-        protected override void Handle(RecruitDrawRequestPacket packet, int peerId)
+        protected override void Handle(RecruitDrawRequestPacket packet)
         {
-            Send(peerId, new RecruitDrawResponsePacket());
+            Send(new RecruitDrawResponsePacket());
         }
     }
 }

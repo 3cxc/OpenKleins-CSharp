@@ -6,17 +6,17 @@ namespace OpenKleins.Model.Packets.Processor
     public class PacketHandler
     {
         // 数据包与其处理委托的映射
-        private readonly ConcurrentDictionary<Type, Action<Packet, int>> handlers = new ConcurrentDictionary<Type, Action<Packet, int>>();
+        private readonly ConcurrentDictionary<Type, Action<Packet>> handlers = new ConcurrentDictionary<Type, Action<Packet>>();
 
         /// <summary>
         /// 注册某个数据包的处理器
         /// </summary>
         /// <typeparam name="T">数据包</typeparam>
         /// <param name="handler">处理器函数</param>
-        public void Register<T>(Action<T, int> handler) where T : Packet
+        public void Register<T>(Action<T> handler) where T : Packet
         {
             Type type = typeof(T);
-            if (!handlers.TryAdd(type, (packet, peerId) => handler((T)packet, peerId)))
+            if (!handlers.TryAdd(type, (packet) => handler((T)packet)))
             {
                 throw new InvalidOperationException($"Packet handler for {type.Name} already registered.");
             }
@@ -26,19 +26,18 @@ namespace OpenKleins.Model.Packets.Processor
         /// 接收一个数据包，并根据其类型分发给已注册的处理器
         /// </summary>
         /// <param name="packet">接收到的数据包</param>
-        /// <param name="peerId">发送方的 peer ID</param>
-        public void HandlePacket(Packet packet, int peerId)
+        public void HandlePacket(Packet packet)
         {
             Type type = packet.GetType();
             if (handlers.TryGetValue(type, out var handler))
             {
                 try
                 {
-                    handler(packet, peerId);
+                    handler(packet);
                 }
                 catch (Exception ex)
                 {
-                    Console.Error.WriteLine($"Packet handler for {type.Name} failed with PeerId={peerId}", ex);
+                    Console.Error.WriteLine($"Packet handler for {type.Name} failed", ex);
                 }
             }
             else

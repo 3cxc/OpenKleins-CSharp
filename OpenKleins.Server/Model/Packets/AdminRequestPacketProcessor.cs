@@ -17,7 +17,7 @@ namespace OpenKleins.Server.Model.Packets
             this.data = data;
         }
 
-        protected override void Handle(AdminRequestPacket packet, int peerId)
+        protected override void Handle(AdminRequestPacket packet)
         {
             var success = true;
             var message = string.Empty;
@@ -49,7 +49,7 @@ namespace OpenKleins.Server.Model.Packets
                     break;
             }
 
-            Send(peerId, new AdminResponsePacket { Success = success, Message = message });
+            Send(new AdminResponsePacket { Success = success, Message = message });
         }
     }
 }

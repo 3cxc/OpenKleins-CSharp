@@ -83,7 +83,7 @@ namespace OpenKleins.Server.Service
 
         public Task StopAsync(CancellationToken cancellationToken) => Task.CompletedTask;
 
-        public void HandlePacket(Packet packet, int peerId) => _handler.HandlePacket(packet, peerId);
+        public void HandlePacket(Packet packet) => _handler.HandlePacket(packet);
     }
 }
 

@@ -17,9 +17,9 @@ namespace OpenKleins.Server.Model.Packets
             this.data = data;
         }
 
-        protected override void Handle(GetRolesRequestPacket packet, int peerId)
+        protected override void Handle(GetRolesRequestPacket packet)
         {
-            Send(peerId, new GetRolesResponsePacket { Roles = data.BuildRoles() });
+            Send(new GetRolesResponsePacket { Roles = data.BuildRoles() });
         }
     }
 }

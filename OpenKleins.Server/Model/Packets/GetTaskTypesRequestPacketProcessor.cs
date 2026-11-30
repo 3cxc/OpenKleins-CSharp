@@ -14,9 +14,9 @@ namespace OpenKleins.Server.Model.Packets
             this.data = data;
         }
 
-        protected override void Handle(GetTaskTypesRequestPacket packet, int peerId)
+        protected override void Handle(GetTaskTypesRequestPacket packet)
         {
-            Send(peerId, data.BuildTaskTypes());
+            Send(data.BuildTaskTypes());
         }
     }
 }

@@ -17,7 +17,7 @@ namespace OpenKleins.Server.Model.Packets
             this.data = data;
         }
 
-        protected override void Handle(StageFinishRequestPacket packet, int peerId)
+        protected override void Handle(StageFinishRequestPacket packet)
         {
             var win = packet.Result == 1;
             if (win)
@@ -25,7 +25,7 @@ namespace OpenKleins.Server.Model.Packets
                 data.FinishStage(packet.Type, packet.Chapter, packet.Main, packet.Minor, 1);
             }
 
-            Send(peerId, new StageFinishResponsePacket
+            Send(new StageFinishResponsePacket
             {
                 Score = win ? 1 : 0,
                 Roles = data.BuildRoles()

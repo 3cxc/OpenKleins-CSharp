@@ -14,9 +14,9 @@ namespace OpenKleins.Server.Model.Packets
             this.data = data;
         }
 
-        protected override void Handle(GetCockpitRequestPacket packet, int peerId)
+        protected override void Handle(GetCockpitRequestPacket packet)
         {
-            Send(peerId, data.BuildCockpit());
+            Send(data.BuildCockpit());
         }
     }
 }

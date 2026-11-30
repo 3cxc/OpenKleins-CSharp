@@ -17,10 +17,10 @@ namespace OpenKleins.Server.Model.Packets
             this.data = data;
         }
 
-        protected override void Handle(LoginRequestPacket packet, int peerId)
+        protected override void Handle(LoginRequestPacket packet)
         {
             data.EnsurePlayer();
-            Send(peerId, new LoginResponsePacket
+            Send(new LoginResponsePacket
             {
                 Player = data.BuildPlayer(),
                 ServerTime = DateTimeOffset.UtcNow.ToUnixTimeSeconds(),

@@ -13,9 +13,9 @@ namespace OpenKleins.Server.Model.Packets
         {
         }
 
-        protected override void Handle(ShopBuyRequestPacket packet, int peerId)
+        protected override void Handle(ShopBuyRequestPacket packet)
         {
-            Send(peerId, new ShopBuyResponsePacket { Success = false });
+            Send(new ShopBuyResponsePacket { Success = false });
         }
     }
 }

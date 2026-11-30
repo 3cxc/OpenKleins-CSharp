@@ -14,9 +14,9 @@ namespace OpenKleins.Server.Model.Packets
             this.data = data;
         }
 
-        protected override void Handle(GetStoreRequestPacket packet, int peerId)
+        protected override void Handle(GetStoreRequestPacket packet)
         {
-            Send(peerId, data.BuildStore());
+            Send(data.BuildStore());
         }
     }
 }

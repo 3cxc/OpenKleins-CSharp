@@ -17,9 +17,9 @@ namespace OpenKleins.Server.Model.Packets
             this.data = data;
         }
 
-        protected override void Handle(StageStartRequestPacket packet, int peerId)
+        protected override void Handle(StageStartRequestPacket packet)
         {
-            Send(peerId, new StageStartResponsePacket
+            Send(new StageStartResponsePacket
             {
                 ServerTime = DateTimeOffset.UtcNow.ToUnixTimeSeconds(),
                 Roles = data.BuildTeamRoles(packet.GroupIndex),

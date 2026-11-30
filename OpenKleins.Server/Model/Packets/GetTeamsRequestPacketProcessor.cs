@@ -17,9 +17,9 @@ namespace OpenKleins.Server.Model.Packets
             this.data = data;
         }
 
-        protected override void Handle(GetTeamsRequestPacket packet, int peerId)
+        protected override void Handle(GetTeamsRequestPacket packet)
         {
-            Send(peerId, new GetTeamsResponsePacket { Teams = data.BuildTeams() });
+            Send(new GetTeamsResponsePacket { Teams = data.BuildTeams() });
         }
     }
 }

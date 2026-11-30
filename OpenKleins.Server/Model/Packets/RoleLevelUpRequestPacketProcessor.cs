@@ -14,9 +14,9 @@ namespace OpenKleins.Server.Model.Packets
             this.data = data;
         }
 
-        protected override void Handle(RoleLevelUpRequestPacket packet, int peerId)
+        protected override void Handle(RoleLevelUpRequestPacket packet)
         {
-            Send(peerId, data.LevelUpRole(packet.RoleId, packet.MaterialCount));
+            Send(data.LevelUpRole(packet.RoleId, packet.MaterialCount));
         }
     }
 }

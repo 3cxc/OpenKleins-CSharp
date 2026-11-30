@@ -51,7 +51,7 @@ namespace OpenKleins.Server.Service
 
         private void Run(CancellationToken stoppingToken)
         {
-            if (!network.IsListening)
+            if (!network.IsRunning)
                 throw new InvalidOperationException("Network listener has not been started yet.");
             if (!status.TryStart())
                 throw new InvalidOperationException("The server status cannot enter Starting.");

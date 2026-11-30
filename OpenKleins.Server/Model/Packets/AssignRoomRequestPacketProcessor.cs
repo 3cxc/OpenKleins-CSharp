@@ -14,9 +14,9 @@ namespace OpenKleins.Server.Model.Packets
             this.data = data;
         }
 
-        protected override void Handle(AssignRoomRequestPacket packet, int peerId)
+        protected override void Handle(AssignRoomRequestPacket packet)
         {
-            Send(peerId, data.AssignRoom(packet));
+            Send(data.AssignRoom(packet));
         }
     }
 }

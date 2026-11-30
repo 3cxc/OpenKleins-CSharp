@@ -14,9 +14,9 @@ namespace OpenKleins.Server.Model.Packets
             this.data = data;
         }
 
-        protected override void Handle(SignInfoRequestPacket packet, int peerId)
+        protected override void Handle(SignInfoRequestPacket packet)
         {
-            Send(peerId, data.BuildSignInfo());
+            Send(data.BuildSignInfo());
         }
     }
 }

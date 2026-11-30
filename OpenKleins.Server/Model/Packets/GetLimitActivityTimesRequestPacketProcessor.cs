@@ -17,9 +17,9 @@ namespace OpenKleins.Server.Model.Packets
             this.data = data;
         }
 
-        protected override void Handle(GetLimitActivityTimesRequestPacket packet, int peerId)
+        protected override void Handle(GetLimitActivityTimesRequestPacket packet)
         {
-            Send(peerId, data.BuildLimitActivityTimes());
+            Send(data.BuildLimitActivityTimes());
         }
     }
 }

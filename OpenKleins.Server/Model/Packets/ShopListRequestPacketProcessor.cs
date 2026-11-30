@@ -13,9 +13,9 @@ namespace OpenKleins.Server.Model.Packets
         {
         }
 
-        protected override void Handle(ShopListRequestPacket packet, int peerId)
+        protected override void Handle(ShopListRequestPacket packet)
         {
-            Send(peerId, new ShopListResponsePacket());
+            Send(new ShopListResponsePacket());
         }
     }
 }

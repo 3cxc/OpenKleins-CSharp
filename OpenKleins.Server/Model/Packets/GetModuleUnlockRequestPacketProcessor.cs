@@ -14,9 +14,9 @@ namespace OpenKleins.Server.Model.Packets
             this.data = data;
         }
 
-        protected override void Handle(GetModuleUnlockRequestPacket packet, int peerId)
+        protected override void Handle(GetModuleUnlockRequestPacket packet)
         {
-            Send(peerId, data.BuildModuleUnlocks());
+            Send(data.BuildModuleUnlocks());
         }
     }
 }

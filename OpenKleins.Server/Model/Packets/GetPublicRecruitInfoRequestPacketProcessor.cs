@@ -17,9 +17,9 @@ namespace OpenKleins.Server.Model.Packets
             this.data = data;
         }
 
-        protected override void Handle(GetPublicRecruitInfoRequestPacket packet, int peerId)
+        protected override void Handle(GetPublicRecruitInfoRequestPacket packet)
         {
-            Send(peerId, data.BuildPublicRecruitInfo());
+            Send(data.BuildPublicRecruitInfo());
         }
     }
 }

@@ -17,9 +17,9 @@ namespace OpenKleins.Server.Model.Packets
             this.data = data;
         }
 
-        protected override void Handle(HeroBuyRequestPacket packet, int peerId)
+        protected override void Handle(HeroBuyRequestPacket packet)
         {
-            Send(peerId, data.DrawRecruit(packet.PoolId, packet.Times));
+            Send(data.DrawRecruit(packet.PoolId, packet.Times));
         }
     }
 }

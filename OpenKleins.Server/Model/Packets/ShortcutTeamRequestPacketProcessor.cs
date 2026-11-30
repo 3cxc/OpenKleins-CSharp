@@ -14,9 +14,9 @@ namespace OpenKleins.Server.Model.Packets
             this.data = data;
         }
 
-        protected override void Handle(ShortcutTeamRequestPacket packet, int peerId)
+        protected override void Handle(ShortcutTeamRequestPacket packet)
         {
-            Send(peerId, data.ShortcutTeam(packet));
+            Send(data.ShortcutTeam(packet));
         }
     }
 }

@@ -7,7 +7,6 @@ namespace OpenKleins.Server.Model.Configuration.Launch
 
         public bool ShowHelp { get; init; }
         public int Port { get; init; }
-        public string BindAddress { get; init; } = "0.0.0.0";
         public string DataDirectory { get; init; } = string.Empty;
         public string Channel { get; init; } = string.Empty;
 
@@ -15,7 +14,6 @@ namespace OpenKleins.Server.Model.Configuration.Launch
                     """
             Startup parameters:
               --port <port>         Listening port (default 10302).
-              --bind-address <ip>   Listening address (default 0.0.0.0).
               --data-dir <path>     Data directory (default data).
               --channel             Client channel (default steam).
               --help                Show this help.
@@ -28,7 +26,6 @@ namespace OpenKleins.Server.Model.Configuration.Launch
         {
             bool showHelp = false;
             int port = 10302;
-            string bindAddress = "0.0.0.0";
 
             string dataDirectory = Path.Combine(AppContext.BaseDirectory, "data");
             string channel = "steam";
@@ -44,9 +41,6 @@ namespace OpenKleins.Server.Model.Configuration.Launch
                         break;
                     case "--port":
                         port = ParseInt(TakeValue(args, ref i, arg));
-                        break;
-                    case "--bind-address":
-                        bindAddress = TakeValue(args, ref i, arg);
                         break;
                     case "--data-dir":
                         dataDirectory = TakeValue(args, ref i, arg);
@@ -68,7 +62,6 @@ namespace OpenKleins.Server.Model.Configuration.Launch
             {
                 ShowHelp = showHelp,
                 Port = port,
-                BindAddress = bindAddress,
                 DataDirectory = dataDirectory,
                 Channel = channel
             };

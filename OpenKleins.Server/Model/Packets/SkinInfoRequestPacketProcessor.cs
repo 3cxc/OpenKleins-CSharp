@@ -17,9 +17,9 @@ namespace OpenKleins.Server.Model.Packets
             this.data = data;
         }
 
-        protected override void Handle(SkinInfoRequestPacket packet, int peerId)
+        protected override void Handle(SkinInfoRequestPacket packet)
         {
-            Send(peerId, new SkinInfoResponsePacket { Skins = data.BuildSkins() });
+            Send(new SkinInfoResponsePacket { Skins = data.BuildSkins() });
         }
     }
 }

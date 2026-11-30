@@ -14,9 +14,9 @@ namespace OpenKleins.Server.Model.Packets
             this.data = data;
         }
 
-        protected override void Handle(GetSettingsRequestPacket packet, int peerId)
+        protected override void Handle(GetSettingsRequestPacket packet)
         {
-            Send(peerId, data.GetSettings());
+            Send(data.GetSettings());
         }
     }
 }

@@ -17,9 +17,9 @@ namespace OpenKleins.Server.Model.Packets
             this.data = data;
         }
 
-        protected override void Handle(GetPlayerCenterDataRequestPacket packet, int peerId)
+        protected override void Handle(GetPlayerCenterDataRequestPacket packet)
         {
-            Send(peerId, data.BuildPlayerCenter());
+            Send(data.BuildPlayerCenter());
         }
     }
 }

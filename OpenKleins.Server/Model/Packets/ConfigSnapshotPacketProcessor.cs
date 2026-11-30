@@ -19,13 +19,13 @@ namespace OpenKleins.Server.Model.Packets
             this.data = data;
         }
 
-        protected override void Handle(ConfigSnapshotPacket packet, int peerId)
+        protected override void Handle(ConfigSnapshotPacket packet)
         {
             resources.Import(packet.Snapshot);
             data.UnlockAllRoles();
             data.UnlockAllItems();
             data.UnlockAllStages();
-            Send(peerId, new AdminResponsePacket { Success = true, Message = "配置表已导入并解锁" });
+            Send(new AdminResponsePacket { Success = true, Message = "配置表已导入并解锁" });
         }
     }
 }

@@ -16,21 +16,16 @@ namespace OpenKleins.Server.Model.Packets.Abstract
             Network = network;
         }
 
-        public void Handle(Packet packet, int senderId)
+        protected abstract void Handle(T packet);
+
+        protected void Send(Packet packet)
         {
-            Handle((T)packet, senderId);
+            Network.SendPacket(packet);
         }
 
-        protected abstract void Handle(T packet, int senderId);
-
-        protected void Send(int peerId, Packet packet)
+        public static Action<Packet> CreateHandler(PacketProcessor<T> instance)
         {
-            Network.SendPacket(peerId, packet);
-        }
-
-        public static Action<Packet, int> CreateHandler(PacketProcessor<T> instance)
-        {
-            return (packet, senderId) => instance.Handle((T)packet, senderId);
+            return (packet) => instance.Handle((T)packet);
         }
     }
 }
