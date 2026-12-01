@@ -9,17 +9,7 @@ namespace OpenKleins.Model.Packets.Client
     [MessagePackObject]
     public sealed class SetSkinResponsePacket : Packet
     {
-        public override string TypeId { get; set; } = "set_skin_response";
-
-        [Key(2)]
+        [Key(0)]
         public bool Success { get; set; }
     }
 }
-
-
-
-
-
-
-
-

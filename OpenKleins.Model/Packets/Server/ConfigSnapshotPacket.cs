@@ -10,11 +10,7 @@ namespace OpenKleins.Model.Packets.Server
     [MessagePackObject]
     public sealed class ConfigSnapshotPacket : Packet
     {
-        public override string TypeId { get; set; } = "config_snapshot";
-
-        [Key(2)]
+        [Key(0)]
         public ConfigSnapshot Snapshot { get; set; } = new ConfigSnapshot();
     }
 }
-
-

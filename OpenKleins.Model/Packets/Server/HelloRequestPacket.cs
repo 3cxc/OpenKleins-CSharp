@@ -9,23 +9,13 @@ namespace OpenKleins.Model.Packets.Server
     [MessagePackObject]
     public sealed class HelloRequestPacket : Packet
     {
-        public override string TypeId { get; set; } = "hello_request";
-
-        [Key(2)]
+        [Key(0)]
         public string ClientVersion { get; set; } = string.Empty;
 
-        [Key(3)]
+        [Key(1)]
         public string Channel { get; set; } = string.Empty;
 
-        [Key(4)]
+        [Key(2)]
         public int ProtocolVersion { get; set; }
     }
 }
-
-
-
-
-
-
-
-

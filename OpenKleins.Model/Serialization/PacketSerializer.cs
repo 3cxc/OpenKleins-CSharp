@@ -7,11 +7,9 @@ namespace OpenKleins.Model.Serialization
     {
         public static byte[] Serialize(Packet packet)
         {
-            packet.Version = ProtocolInfo.ProtocolVersion;
-
 #if DEBUG
             byte[] tmp = MessagePackSerializer.Serialize(packet, MessagePackResolver.Options);
-            Console.WriteLine($"[PacketHandler] Serialize Packet(TypeId={packet.TypeId} Version={packet.Version})");
+            Console.WriteLine($"[PacketHandler] Serialize Packet(Type={packet.GetType().Name})");
             Console.WriteLine($"[PacketHandler] Serialized data length: {tmp.Length} bytes \n");
             return tmp;
 #else
@@ -23,7 +21,7 @@ namespace OpenKleins.Model.Serialization
         {
 #if DEBUG
             Packet packet = MessagePackSerializer.Deserialize<Packet>(data, MessagePackResolver.Options);
-            Console.WriteLine($"[PacketHandler] Deserialize Packet(TypeId={packet.TypeId} Version={packet.Version})");
+            Console.WriteLine($"[PacketHandler] Deserialize Packet(Type={packet.GetType().Name})");
             Console.WriteLine($"[PacketHandler] Serialized data length: {data.Length} bytes \n");
             return packet;
 #else

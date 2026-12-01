@@ -9,20 +9,10 @@ namespace OpenKleins.Model.Packets.Server
     [MessagePackObject]
     public sealed class RecruitDrawRequestPacket : Packet
     {
-        public override string TypeId { get; set; } = "recruit_draw_request";
-
-        [Key(2)]
+        [Key(0)]
         public int Times { get; set; }
 
-        [Key(3)]
+        [Key(1)]
         public int PoolId { get; set; }
     }
 }
-
-
-
-
-
-
-
-

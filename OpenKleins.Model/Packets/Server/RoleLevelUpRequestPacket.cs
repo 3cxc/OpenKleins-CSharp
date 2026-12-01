@@ -9,13 +9,10 @@ namespace OpenKleins.Model.Packets.Server
     [MessagePackObject]
     public sealed class RoleLevelUpRequestPacket : Packet
     {
-        public override string TypeId { get; set; } = "role_level_up_request";
-
-        [Key(2)]
+        [Key(0)]
         public uint RoleId { get; set; }
 
-        [Key(3)]
+        [Key(1)]
         public int MaterialCount { get; set; }
     }
 }
-

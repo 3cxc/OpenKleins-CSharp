@@ -9,15 +9,6 @@ namespace OpenKleins.Model.Packets.Server
     [MessagePackObject]
     public sealed class RecruitInfoRequestPacket : Packet
     {
-        public override string TypeId { get; set; } = "recruit_info_request";
 
     }
 }
-
-
-
-
-
-
-
-

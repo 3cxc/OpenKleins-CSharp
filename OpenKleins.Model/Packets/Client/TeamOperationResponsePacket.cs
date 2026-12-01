@@ -9,7 +9,5 @@ namespace OpenKleins.Model.Packets.Client
     [MessagePackObject]
     public sealed class TeamOperationResponsePacket : Packet
     {
-        public override string TypeId { get; set; } = "team_operation_response";
     }
 }
-

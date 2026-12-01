@@ -9,7 +9,5 @@ namespace OpenKleins.Model.Packets.Server
     [MessagePackObject]
     public sealed class GetStoreRequestPacket : Packet
     {
-        public override string TypeId { get; set; } = "get_store_request";
     }
 }
-

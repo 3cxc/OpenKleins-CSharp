@@ -10,20 +10,10 @@ namespace OpenKleins.Model.Packets.Client
     [MessagePackObject]
     public sealed class StageFinishResponsePacket : Packet
     {
-        public override string TypeId { get; set; } = "stage_finish_response";
-
-        [Key(2)]
+        [Key(0)]
         public int Score { get; set; }
 
-        [Key(3)]
+        [Key(1)]
         public RoleSummary[] Roles { get; set; } = System.Array.Empty<RoleSummary>();
     }
 }
-
-
-
-
-
-
-
-

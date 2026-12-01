@@ -9,13 +9,10 @@ namespace OpenKleins.Model.Packets.Server
     [MessagePackObject]
     public sealed class RenameTeamRequestPacket : Packet
     {
-        public override string TypeId { get; set; } = "rename_team_request";
-
-        [Key(2)]
+        [Key(0)]
         public int GroupIndex { get; set; }
 
-        [Key(3)]
+        [Key(1)]
         public string Name { get; set; } = string.Empty;
     }
 }
-

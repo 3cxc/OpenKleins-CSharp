@@ -9,27 +9,16 @@ namespace OpenKleins.Model.Packets.Server
     [MessagePackObject]
     public sealed class LoginRequestPacket : Packet
     {
-        public override string TypeId { get; set; } = "login_request";
-
-        [Key(2)]
+        [Key(0)]
         public string Account { get; set; } = string.Empty;
 
-        [Key(3)]
+        [Key(1)]
         public string UserId { get; set; } = string.Empty;
 
-        [Key(4)]
+        [Key(2)]
         public string Device { get; set; } = string.Empty;
 
-        [Key(5)]
+        [Key(3)]
         public string ClientVersion { get; set; } = string.Empty;
     }
 }
-
-
-
-
-
-
-
-
-

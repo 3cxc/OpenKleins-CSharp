@@ -9,7 +9,5 @@ namespace OpenKleins.Model.Packets.Server
     [MessagePackObject]
     public sealed class GetModuleUnlockRequestPacket : Packet
     {
-        public override string TypeId { get; set; } = "get_module_unlock_request";
     }
 }
-

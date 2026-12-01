@@ -10,17 +10,7 @@ namespace OpenKleins.Model.Packets.Client
     [MessagePackObject]
     public sealed class ShopListResponsePacket : Packet
     {
-        public override string TypeId { get; set; } = "shop_list_response";
-
-        [Key(2)]
+        [Key(0)]
         public ShopCategorySummary[] Categories { get; set; } = System.Array.Empty<ShopCategorySummary>();
     }
 }
-
-
-
-
-
-
-
-

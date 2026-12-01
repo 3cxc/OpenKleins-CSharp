@@ -6,16 +6,13 @@ namespace OpenKleins.Model.Packets.Client
     [MessagePackObject]
     public sealed class SignResponsePacket : Packet
     {
-        public override string TypeId { get; set; } = "sign_response";
-
-        [Key(2)]
+        [Key(0)]
         public uint ItemId { get; set; }
 
-        [Key(3)]
+        [Key(1)]
         public uint ItemCount { get; set; }
 
-        [Key(4)]
+        [Key(2)]
         public SignInfoResponsePacket Info { get; set; } = new SignInfoResponsePacket();
     }
 }
-

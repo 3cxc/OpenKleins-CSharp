@@ -52,7 +52,7 @@ namespace OpenKleins.Tests
 
             var bytes = PacketSerializer.Serialize(response);
             var packet = PacketSerializer.Deserialize(bytes);
-            Assert.Equal("login_response", packet.TypeId, "type id");
+            Assert.Equal("LoginResponsePacket", packet.GetType().Name, "packet type");
             var back = (LoginResponsePacket)packet;
             Assert.Equal("OpenKleins", back.Player.Name, "player name");
             Assert.Equal(123456L, back.ServerTime, "server time");

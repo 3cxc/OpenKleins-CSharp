@@ -9,21 +9,10 @@ namespace OpenKleins.Model.Packets.Client
     [MessagePackObject]
     public sealed class PushPacket : Packet
     {
-        public override string TypeId { get; set; } = "push";
-
-        [Key(2)]
+        [Key(0)]
         public int MessageType { get; set; }
 
-        [Key(3)]
+        [Key(1)]
         public byte[] Payload { get; set; } = System.Array.Empty<byte>();
     }
 }
-
-
-
-
-
-
-
-
-

@@ -9,29 +9,19 @@ namespace OpenKleins.Model.Packets.Server
     [MessagePackObject]
     public sealed class StageStartRequestPacket : Packet
     {
-        public override string TypeId { get; set; } = "stage_start_request";
-
-        [Key(2)]
+        [Key(0)]
         public int GroupIndex { get; set; }
 
-        [Key(3)]
+        [Key(1)]
         public int Type { get; set; }
 
-        [Key(4)]
+        [Key(2)]
         public int Chapter { get; set; }
 
-        [Key(5)]
+        [Key(3)]
         public int Main { get; set; }
 
-        [Key(6)]
+        [Key(4)]
         public int Minor { get; set; }
     }
 }
-
-
-
-
-
-
-
-

@@ -7,19 +7,16 @@ namespace OpenKleins.Model.Packets.Client
     [MessagePackObject]
     public sealed class SignInfoResponsePacket : Packet
     {
-        public override string TypeId { get; set; } = "sign_info_response";
-
-        [Key(2)]
+        [Key(0)]
         public uint TodaySigned { get; set; }
 
-        [Key(3)]
+        [Key(1)]
         public uint Month { get; set; }
 
-        [Key(4)]
+        [Key(2)]
         public uint Times { get; set; }
 
-        [Key(5)]
+        [Key(3)]
         public SignDaySummary[] Days { get; set; } = System.Array.Empty<SignDaySummary>();
     }
 }
-

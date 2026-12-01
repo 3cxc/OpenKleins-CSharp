@@ -9,28 +9,16 @@ namespace OpenKleins.Model.Packets.Server
     [MessagePackObject]
     public sealed class AdminRequestPacket : Packet
     {
-        public override string TypeId { get; set; } = "admin_request";
-
-        [Key(2)]
+        [Key(0)]
         public int Action { get; set; }
 
-        [Key(3)]
+        [Key(1)]
         public string Text { get; set; } = string.Empty;
 
-        [Key(4)]
+        [Key(2)]
         public uint TargetId { get; set; }
 
-        [Key(5)]
+        [Key(3)]
         public int Count { get; set; }
     }
 }
-
-
-
-
-
-
-
-
-
-

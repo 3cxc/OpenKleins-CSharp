@@ -6,13 +6,10 @@ namespace OpenKleins.Model.Packets.Server
     [MessagePackObject]
     public sealed class AskRoomRequestPacket : Packet
     {
-        public override string TypeId { get; set; } = "ask_room_request";
-
-        [Key(2)]
+        [Key(0)]
         public int FloorIndex { get; set; }
 
-        [Key(3)]
+        [Key(1)]
         public int RoomIndex { get; set; }
     }
 }
-

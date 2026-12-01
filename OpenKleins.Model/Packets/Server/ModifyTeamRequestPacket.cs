@@ -9,22 +9,19 @@ namespace OpenKleins.Model.Packets.Server
     [MessagePackObject]
     public sealed class ModifyTeamRequestPacket : Packet
     {
-        public override string TypeId { get; set; } = "modify_team_request";
-
-        [Key(2)]
+        [Key(0)]
         public int GroupIndex { get; set; }
 
-        [Key(3)]
+        [Key(1)]
         public int SlotIndex { get; set; }
 
-        [Key(4)]
+        [Key(2)]
         public int ModifyType { get; set; }
 
-        [Key(5)]
+        [Key(3)]
         public uint HeroId { get; set; }
 
-        [Key(6)]
+        [Key(4)]
         public uint TalentId { get; set; }
     }
 }
-

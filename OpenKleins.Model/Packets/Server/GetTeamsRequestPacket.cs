@@ -9,15 +9,6 @@ namespace OpenKleins.Model.Packets.Server
     [MessagePackObject]
     public sealed class GetTeamsRequestPacket : Packet
     {
-        public override string TypeId { get; set; } = "get_teams_request";
 
     }
 }
-
-
-
-
-
-
-
-

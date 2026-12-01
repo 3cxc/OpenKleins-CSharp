@@ -9,15 +9,6 @@ namespace OpenKleins.Model.Packets.Server
     [MessagePackObject]
     public sealed class GetRolesRequestPacket : Packet
     {
-        public override string TypeId { get; set; } = "get_roles_request";
 
     }
 }
-
-
-
-
-
-
-
-

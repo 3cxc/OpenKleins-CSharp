@@ -10,20 +10,10 @@ namespace OpenKleins.Model.Packets.Client
     [MessagePackObject]
     public sealed class RecruitDrawResponsePacket : Packet
     {
-        public override string TypeId { get; set; } = "recruit_draw_response";
-
-        [Key(2)]
+        [Key(0)]
         public RecruitRoleSummary[] Roles { get; set; } = System.Array.Empty<RecruitRoleSummary>();
 
-        [Key(3)]
+        [Key(1)]
         public RoleSummary[] UpdatedRoles { get; set; } = System.Array.Empty<RoleSummary>();
     }
 }
-
-
-
-
-
-
-
-

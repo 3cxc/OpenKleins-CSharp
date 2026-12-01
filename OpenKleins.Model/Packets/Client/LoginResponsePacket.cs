@@ -10,23 +10,13 @@ namespace OpenKleins.Model.Packets.Client
     [MessagePackObject]
     public sealed class LoginResponsePacket : Packet
     {
-        public override string TypeId { get; set; } = "login_response";
-
-        [Key(2)]
+        [Key(0)]
         public PlayerProfile Player { get; set; } = new PlayerProfile();
 
-        [Key(3)]
+        [Key(1)]
         public long ServerTime { get; set; }
 
-        [Key(4)]
+        [Key(2)]
         public bool FirstLogin { get; set; }
     }
 }
-
-
-
-
-
-
-
-

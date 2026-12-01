@@ -9,21 +9,10 @@ namespace OpenKleins.Model.Packets.Client
     [MessagePackObject]
     public sealed class AdminResponsePacket : Packet
     {
-        public override string TypeId { get; set; } = "admin_response";
-
-        [Key(2)]
+        [Key(0)]
         public bool Success { get; set; }
 
-        [Key(3)]
+        [Key(1)]
         public string Message { get; set; } = string.Empty;
     }
 }
-
-
-
-
-
-
-
-
-

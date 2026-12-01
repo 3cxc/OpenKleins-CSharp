@@ -10,17 +10,7 @@ namespace OpenKleins.Model.Packets.Client
     [MessagePackObject]
     public sealed class GetTeamsResponsePacket : Packet
     {
-        public override string TypeId { get; set; } = "get_teams_response";
-
-        [Key(2)]
+        [Key(0)]
         public TeamSummary[] Teams { get; set; } = System.Array.Empty<TeamSummary>();
     }
 }
-
-
-
-
-
-
-
-

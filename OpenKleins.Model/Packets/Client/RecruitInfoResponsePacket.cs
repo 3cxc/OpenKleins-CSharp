@@ -10,17 +10,7 @@ namespace OpenKleins.Model.Packets.Client
     [MessagePackObject]
     public sealed class RecruitInfoResponsePacket : Packet
     {
-        public override string TypeId { get; set; } = "recruit_info_response";
-
-        [Key(2)]
+        [Key(0)]
         public RecruitPoolSummary[] Pools { get; set; } = System.Array.Empty<RecruitPoolSummary>();
     }
 }
-
-
-
-
-
-
-
-

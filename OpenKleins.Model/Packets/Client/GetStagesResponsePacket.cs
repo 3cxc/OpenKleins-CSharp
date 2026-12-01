@@ -10,23 +10,13 @@ namespace OpenKleins.Model.Packets.Client
     [MessagePackObject]
     public sealed class GetStagesResponsePacket : Packet
     {
-        public override string TypeId { get; set; } = "get_stages_response";
-
-        [Key(2)]
+        [Key(0)]
         public StageSummary[] Stages { get; set; } = System.Array.Empty<StageSummary>();
 
-        [Key(3)]
+        [Key(1)]
         public StageSummary LastStage { get; set; } = new StageSummary();
 
-        [Key(4)]
+        [Key(2)]
         public ChapterSummary[] Chapters { get; set; } = System.Array.Empty<ChapterSummary>();
     }
 }
-
-
-
-
-
-
-
-

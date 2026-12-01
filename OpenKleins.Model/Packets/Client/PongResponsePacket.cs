@@ -9,20 +9,10 @@ namespace OpenKleins.Model.Packets.Client
     [MessagePackObject]
     public sealed class PongResponsePacket : Packet
     {
-        public override string TypeId { get; set; } = "pong_response";
-
-        [Key(2)]
+        [Key(0)]
         public long ClientTime { get; set; }
 
-        [Key(3)]
+        [Key(1)]
         public long ServerTime { get; set; }
     }
 }
-
-
-
-
-
-
-
-

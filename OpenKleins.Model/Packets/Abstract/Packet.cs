@@ -86,17 +86,7 @@ namespace OpenKleins.Model.Packets.Abstract
     [MessagePackObject]
     public abstract partial class Packet
     {
-        /// <summary>
-        /// 数据包类型
-        /// </summary>
-        [Key(0)]
-        public abstract string TypeId { get; set; }
 
-        /// <summary>
-        /// 数据包协议版本号
-        /// </summary>
-        [Key(1)]
-        public int Version { get; set; }
     }
 }
 

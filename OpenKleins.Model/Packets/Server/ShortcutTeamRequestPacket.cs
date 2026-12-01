@@ -10,13 +10,10 @@ namespace OpenKleins.Model.Packets.Server
     [MessagePackObject]
     public sealed class ShortcutTeamRequestPacket : Packet
     {
-        public override string TypeId { get; set; } = "shortcut_team_request";
-
-        [Key(2)]
+        [Key(0)]
         public int GroupIndex { get; set; }
 
-        [Key(3)]
+        [Key(1)]
         public TeamMember[] Members { get; set; } = System.Array.Empty<TeamMember>();
     }
 }
-

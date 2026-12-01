@@ -10,23 +10,13 @@ namespace OpenKleins.Model.Packets.Client
     [MessagePackObject]
     public sealed class StageStartResponsePacket : Packet
     {
-        public override string TypeId { get; set; } = "stage_start_response";
-
-        [Key(2)]
+        [Key(0)]
         public long ServerTime { get; set; }
 
-        [Key(3)]
+        [Key(1)]
         public RoleSummary[] Roles { get; set; } = System.Array.Empty<RoleSummary>();
 
-        [Key(4)]
+        [Key(2)]
         public long BattleId { get; set; }
     }
 }
-
-
-
-
-
-
-
-

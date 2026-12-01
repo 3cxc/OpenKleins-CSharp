@@ -10,17 +10,7 @@ namespace OpenKleins.Model.Packets.Client
     [MessagePackObject]
     public sealed class SkinInfoResponsePacket : Packet
     {
-        public override string TypeId { get; set; } = "skin_info_response";
-
-        [Key(2)]
+        [Key(0)]
         public SkinEntry[] Skins { get; set; } = System.Array.Empty<SkinEntry>();
     }
 }
-
-
-
-
-
-
-
-

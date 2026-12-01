@@ -9,20 +9,10 @@ namespace OpenKleins.Model.Packets.Client
     [MessagePackObject]
     public sealed class ErrorPacket : Packet
     {
-        public override string TypeId { get; set; } = "error";
-
-        [Key(2)]
+        [Key(0)]
         public int Code { get; set; }
 
-        [Key(3)]
+        [Key(1)]
         public string Message { get; set; } = string.Empty;
     }
 }
-
-
-
-
-
-
-
-

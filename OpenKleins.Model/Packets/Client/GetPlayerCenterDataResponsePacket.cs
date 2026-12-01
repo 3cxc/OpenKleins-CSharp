@@ -10,10 +10,7 @@ namespace OpenKleins.Model.Packets.Client
     [MessagePackObject]
     public sealed class GetPlayerCenterDataResponsePacket : Packet
     {
-        public override string TypeId { get; set; } = "get_player_center_data_response";
-
-        [Key(2)]
+        [Key(0)]
         public PlayerCenterData PlayerCenter { get; set; } = new PlayerCenterData();
     }
 }
-

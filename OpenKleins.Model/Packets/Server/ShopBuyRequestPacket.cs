@@ -9,26 +9,16 @@ namespace OpenKleins.Model.Packets.Server
     [MessagePackObject]
     public sealed class ShopBuyRequestPacket : Packet
     {
-        public override string TypeId { get; set; } = "shop_buy_request";
-
-        [Key(2)]
+        [Key(0)]
         public int Type { get; set; }
 
-        [Key(3)]
+        [Key(1)]
         public int LabelId { get; set; }
 
-        [Key(4)]
+        [Key(2)]
         public int ItemId { get; set; }
 
-        [Key(5)]
+        [Key(3)]
         public int Count { get; set; }
     }
 }
-
-
-
-
-
-
-
-

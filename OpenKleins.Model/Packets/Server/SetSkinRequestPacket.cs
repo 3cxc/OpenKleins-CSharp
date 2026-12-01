@@ -9,20 +9,10 @@ namespace OpenKleins.Model.Packets.Server
     [MessagePackObject]
     public sealed class SetSkinRequestPacket : Packet
     {
-        public override string TypeId { get; set; } = "set_skin_request";
-
-        [Key(2)]
+        [Key(0)]
         public uint RoleId { get; set; }
 
-        [Key(3)]
+        [Key(1)]
         public uint SkinId { get; set; }
     }
 }
-
-
-
-
-
-
-
-

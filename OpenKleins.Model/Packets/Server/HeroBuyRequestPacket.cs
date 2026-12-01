@@ -6,13 +6,10 @@ namespace OpenKleins.Model.Packets.Server
     [MessagePackObject]
     public sealed class HeroBuyRequestPacket : Packet
     {
-        public override string TypeId { get; set; } = "hero_buy_request";
-
-        [Key(2)]
+        [Key(0)]
         public uint Times { get; set; }
 
-        [Key(3)]
+        [Key(1)]
         public uint PoolId { get; set; }
     }
 }
-
