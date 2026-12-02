@@ -15,8 +15,5 @@ namespace OpenKleins.Model.Packets.Client
 
         [Key(1)]
         public long ServerTime { get; set; }
-
-        [Key(2)]
-        public bool FirstLogin { get; set; }
     }
 }

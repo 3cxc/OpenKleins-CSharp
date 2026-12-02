@@ -15,13 +15,7 @@ namespace OpenKleins.Client.Packets
         internal override async Task<byte[]> HandleAsync(GameCommandPacket packet, CancellationToken token)
         {
             var fields = ProtoReader.ReadFields(packet.Body);
-            var login = new LoginRequestPacket
-            {
-                UserId = ProtoReader.GetString(fields, 1),
-                Account = ProtoReader.GetString(fields, 20),
-                Device = ProtoReader.GetString(fields, 18),
-                ClientVersion = ProtoReader.GetString(fields, 10)
-            };
+            var login = new LoginRequestPacket();
 
             var result = await Session.RequestAsync<LoginResponsePacket>(login, token).ConfigureAwait(false);
             return LoginResponseMapper.Build(result);

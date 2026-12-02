@@ -14,13 +14,7 @@ namespace OpenKleins.Client.Packets
         internal override async Task<byte[]> HandleAsync(GameCommandPacket packet, CancellationToken token)
         {
             var fields = ProtoReader.ReadFields(packet.Body);
-            var result = await Session.RequestAsync<GetMailsResponsePacket>(
-                new GetMailsRequestPacket
-                {
-                    Page = (uint)ProtoReader.GetVarint(fields, 1, 1),
-                    MaxCount = (uint)ProtoReader.GetVarint(fields, 2, 200)
-                },
-                token).ConfigureAwait(false);
+            var result = await Session.RequestAsync<GetMailsResponsePacket>(new GetMailsRequestPacket(), token).ConfigureAwait(false);
 
             var body = new ProtoWriter();
             body.WriteVarint(1, 0);

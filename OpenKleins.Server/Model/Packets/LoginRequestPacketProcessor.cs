@@ -23,8 +23,7 @@ namespace OpenKleins.Server.Model.Packets
             Send(new LoginResponsePacket
             {
                 Player = data.BuildPlayer(),
-                ServerTime = DateTimeOffset.UtcNow.ToUnixTimeSeconds(),
-                FirstLogin = false
+                ServerTime = DateTimeOffset.UtcNow.ToUnixTimeSeconds()
             });
         }
     }
