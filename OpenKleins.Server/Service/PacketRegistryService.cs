@@ -52,8 +52,6 @@ namespace OpenKleins.Server.Service
             _handler.Register<SetSettingRequestPacket>(SetSettingRequestPacketProcessor.CreateHandler(new SetSettingRequestPacketProcessor(network, _data)));
             _handler.Register<GetTaskTypesRequestPacket>(GetTaskTypesRequestPacketProcessor.CreateHandler(new GetTaskTypesRequestPacketProcessor(network, _data)));
             _handler.Register<GetTaskListRequestPacket>(GetTaskListRequestPacketProcessor.CreateHandler(new GetTaskListRequestPacketProcessor(network, _data)));
-            _handler.Register<SignInfoRequestPacket>(SignInfoRequestPacketProcessor.CreateHandler(new SignInfoRequestPacketProcessor(network, _data)));
-            _handler.Register<SignRequestPacket>(SignRequestPacketProcessor.CreateHandler(new SignRequestPacketProcessor(network, _data)));
             _handler.Register<GetActivityTimesRequestPacket>(GetActivityTimesRequestPacketProcessor.CreateHandler(new GetActivityTimesRequestPacketProcessor(network, _data)));
             _handler.Register<GetLimitActivityTimesRequestPacket>(GetLimitActivityTimesRequestPacketProcessor.CreateHandler(new GetLimitActivityTimesRequestPacketProcessor(network, _data)));
             _handler.Register<HeroBuyRequestPacket>(HeroBuyRequestPacketProcessor.CreateHandler(new HeroBuyRequestPacketProcessor(network, _data)));
@@ -62,12 +60,6 @@ namespace OpenKleins.Server.Service
             _handler.Register<StageStartRequestPacket>(StageStartRequestPacketProcessor.CreateHandler(new StageStartRequestPacketProcessor(network, _data)));
             _handler.Register<StageFinishRequestPacket>(StageFinishRequestPacketProcessor.CreateHandler(new StageFinishRequestPacketProcessor(network, _data)));
             _handler.Register<RecruitInfoRequestPacket>(RecruitInfoRequestPacketProcessor.CreateHandler(new RecruitInfoRequestPacketProcessor(network, _data)));
-            _handler.Register<RecruitDrawRequestPacket>(RecruitDrawRequestPacketProcessor.CreateHandler(new RecruitDrawRequestPacketProcessor(network)));
-            _handler.Register<ShopListRequestPacket>(ShopListRequestPacketProcessor.CreateHandler(new ShopListRequestPacketProcessor(network)));
-            _handler.Register<ShopBuyRequestPacket>(ShopBuyRequestPacketProcessor.CreateHandler(new ShopBuyRequestPacketProcessor(network)));
-            _handler.Register<SkinInfoRequestPacket>(SkinInfoRequestPacketProcessor.CreateHandler(new SkinInfoRequestPacketProcessor(network, _data)));
-            _handler.Register<SetSkinRequestPacket>(SetSkinRequestPacketProcessor.CreateHandler(new SetSkinRequestPacketProcessor(network, _data)));
-            _handler.Register<AdminRequestPacket>(AdminRequestPacketProcessor.CreateHandler(new AdminRequestPacketProcessor(network, _data)));
             _handler.Register<ConfigSnapshotPacket>(ConfigSnapshotPacketProcessor.CreateHandler(new ConfigSnapshotPacketProcessor(network, _resources, _data)));
 
             if (!_resources.IsEmpty)
