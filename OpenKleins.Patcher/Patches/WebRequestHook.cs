@@ -1,10 +1,12 @@
 using OpenKleins.Patcher.Modules;
+using OpenKleins.Patcher.Patches.Metadata;
 
 namespace OpenKleins.Patcher.Hijack
 {
     /// <summary>
     /// 拦截游戏平台层的 HTTP 请求, 直接返回本地响应
     /// </summary>
+    [GamePatch(nameof(WebRequestHook), order: 20)]
     [HarmonyPatch]
     internal static class WebRequestHook
     {
@@ -17,6 +19,7 @@ namespace OpenKleins.Patcher.Hijack
             typeof(string),
             typeof(Il2CppSystem.Action<int, int, string>)
         })]
+        [HarmonyPrefix]
         private static bool PrefixSigned(string url, string data, string signKey, Il2CppSystem.Action<int, int, string> done)
         {
             var body = Select(url);
@@ -26,7 +29,7 @@ namespace OpenKleins.Patcher.Hijack
             }
 
             Log?.Debug($"[Hooks] web intercepted url: {LogFields.Quote(url)}");
-            done?.Invoke(0, 200, body);
+            done?.Invoke(3, 200, body);
             return false;
         }
 
@@ -36,6 +39,7 @@ namespace OpenKleins.Patcher.Hijack
             typeof(string),
             typeof(Il2CppSystem.Action<int, int, string>)
         })]
+        [HarmonyPrefix]
         private static bool PrefixAsync(string url, string data, Il2CppSystem.Action<int, int, string> done)
         {
             var body = Select(url);
@@ -45,7 +49,7 @@ namespace OpenKleins.Patcher.Hijack
             }
 
             Log?.Debug($"[Hooks] web intercepted url: {LogFields.Quote(url)}");
-            done?.Invoke(0, 200, body);
+            done?.Invoke(3, 200, body);
             return false;
         }
 
@@ -65,6 +69,11 @@ namespace OpenKleins.Patcher.Hijack
             if (url.IndexOf("acc/api/acc/v1/login", StringComparison.Ordinal) >= 0)
             {
                 return LocalNetworkServer.BuildResponse("acc/api/acc/v1/login");
+            }
+
+            if (url.IndexOf("/acc/api/acc/v1/thirdLogin", StringComparison.Ordinal) >= 0)
+            {
+                return LocalNetworkServer.BuildResponse("/acc/api/acc/v1/thirdLogin");
             }
 
             if (url.IndexOf("notice/api/notice/v1/getMaintainNotice", StringComparison.Ordinal) >= 0)

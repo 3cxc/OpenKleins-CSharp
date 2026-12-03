@@ -8,6 +8,7 @@ namespace OpenKleins.Patcher
     public sealed class PatcherPlugin : BasePlugin
     {
         private const int FirstChanceSampleLimit = 3;
+        private const string LocalBaseUrl = "http://127.0.0.1:10300/kleins/origin/v1/";
 
         private ConfigEntry<string> host = null!;
         private ConfigEntry<int> port = null!;
@@ -58,7 +59,6 @@ namespace OpenKleins.Patcher
                 configExporter?.Start();
             };
             BusinessSendHook.Bridge = bridge;
-            PlatformRequestHook.Log = log;
             WebRequestHook.Log = log;
 
             AppDomain.CurrentDomain.FirstChanceException += OnFirstChance;
@@ -92,7 +92,7 @@ namespace OpenKleins.Patcher
             {
                 Application.remove_logMessageReceived(unityLog);
             }
-            harmony?.UnpatchSelf();
+            if (harmony != null) PatchRegistry.Uninstall(harmony, log);
             BusinessSendHook.Bridge = null;
             bridge?.Dispose();
             local?.Dispose();
@@ -135,12 +135,12 @@ namespace OpenKleins.Patcher
                 var data = DataCenter.Instance;
                 if (data != null && data.GameConfig != null)
                 {
-                    data.GameConfig.PlatfromUrl = PlatformUrlHook.LocalBaseUrl;
+                    data.GameConfig.PlatfromUrl = LocalBaseUrl;
                     platformUrlForced = true;
                     if (!platformUrlLogged)
                     {
                         platformUrlLogged = true;
-                        log.Info($"[Core] platform-url forced url: {LogFields.Quote(PlatformUrlHook.LocalBaseUrl)}.");
+                        log.Info($"[Core] platform-url forced url: {LogFields.Quote(LocalBaseUrl)}.");
                     }
                 }
             }
@@ -154,18 +154,16 @@ namespace OpenKleins.Patcher
             try
             {
                 harmony ??= new Harmony("openkleins.patcher.hijack");
+                harmony.UnpatchSelf();
 
-                harmony.PatchAll(typeof(BusinessSendHook));
-                harmony.PatchAll(typeof(PlatformRequestHook));
-                harmony.PatchAll(typeof(WebRequestHook));
-                harmony.PatchAll(typeof(PlatformUrlHook));
-                harmony.PatchAll(typeof(LogGuardHook));
-
-                log.Info("[Hooks] business hook installed.");
-                log.Info("[Hooks] platform-request hook installed.");
-                log.Info("[Hooks] web-request hook installed.");
-                log.Info("[Hooks] platform-url hook installed.");
-                log.Info("[Hooks] log-guard hook installed.");
+                var results = PatchRegistry.Install(harmony, log);
+                if (results.Any(r => r.Critical && !r.Ok))
+                {
+                    log.Error("[Hooks] critical patch failed, plugin disabled.");
+                    running = false;
+                    bridge?.Dispose();
+                    local?.Dispose();
+                }
             }
             catch (Exception ex)
             {

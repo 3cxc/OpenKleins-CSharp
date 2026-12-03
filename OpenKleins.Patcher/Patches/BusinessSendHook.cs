@@ -1,10 +1,13 @@
 using OpenKleins.Patcher.Modules;
+using OpenKleins.Patcher.Patches.Metadata;
 
 namespace OpenKleins.Patcher.Hijack
 {
     /// <summary>
     /// 拦截业务层发送, 把游戏命令转给我们自己的服务端
     /// </summary>
+    
+    [GamePatch(nameof(BusinessSendHook), order: 0, Critical = true)]
     [HarmonyPatch(typeof(Net), "SendMsg", new Type[]
     {
         typeof(int),
