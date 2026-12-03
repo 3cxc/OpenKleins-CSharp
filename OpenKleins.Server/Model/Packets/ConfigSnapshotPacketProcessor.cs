@@ -25,7 +25,6 @@ namespace OpenKleins.Server.Model.Packets
             data.UnlockAllRoles();
             data.UnlockAllItems();
             data.UnlockAllStages();
-            Send(new AdminResponsePacket { Success = true, Message = "配置表已导入并解锁" });
         }
     }
 }
