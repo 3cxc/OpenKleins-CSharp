@@ -21,12 +21,20 @@ namespace OpenKleins.Server.Service
         public GameResourceLoaderService(ServerLaunchOptions options)
         {
             Channel = options.Channel;
+            ForceConfig = options.ForceConfig;
             var directory = Path.Combine(options.DataDirectory, "config");
             Directory.CreateDirectory(directory);
             configPath = Path.Combine(directory, options.Channel + ".msgpack");
         }
 
         public string Channel { get; }
+
+        public bool ForceConfig { get; }
+
+        public string GameBuild
+        {
+            get { return snapshot.GameBuild; }
+        }
 
         public Task StartAsync(CancellationToken cancellationToken)
         {
@@ -55,15 +63,22 @@ namespace OpenKleins.Server.Service
         {
             if (!File.Exists(configPath))
             {
+                Log.Print("config snapshot missing, waiting for client export.");
                 return;
             }
 
-            var bytes = File.ReadAllBytes(configPath);
-            var loaded = MessagePackSerializer.Deserialize<ConfigSnapshot>(bytes, MessagePackResolver.Options);
-            if (loaded != null)
+            try
             {
+                var bytes = File.ReadAllBytes(configPath);
+                var loaded = MessagePackSerializer.Deserialize<ConfigSnapshot>(bytes, MessagePackResolver.Options);
+                if (loaded == null)
+                {
+                    Log.Print("config snapshot is empty, waiting for client export.");
+                    return;
+                }
+
                 Apply(loaded);
-                Log.Print("config snapshot loaded, tables=" + tables.Count.ToString(System.Globalization.CultureInfo.InvariantCulture));
+                Log.Print("config snapshot loaded, tables=" + tables.Count.ToString(System.Globalization.CultureInfo.InvariantCulture) + " build=" + snapshot.GameBuild);
                 foreach (var pair in tables)
                 {
                     Log.Print("  " + pair.Key + " rows=" + pair.Value.Count.ToString(System.Globalization.CultureInfo.InvariantCulture));
@@ -73,6 +88,10 @@ namespace OpenKleins.Server.Service
                 LogFields("dataconfig_stage_minor");
                 LogFields("dataconfig_itembase");
                 LogItemTypes();
+            }
+            catch (Exception ex)
+            {
+                Log.Print("config snapshot load failed, waiting for client export: " + ex.Message);
             }
         }
 

@@ -23,6 +23,9 @@ namespace OpenKleins.Patcher.Modules
         private Thread? worker;
         private long nextLeaseId;
         private volatile bool running;
+        private volatile bool handshakeDone;
+        private volatile bool serverConfigReady;
+        private string serverConfigBuild = string.Empty;
 
         public GameBridge(string host, int port, IPatcherLog log)
         {
@@ -43,6 +46,19 @@ namespace OpenKleins.Patcher.Modules
         public Func<bool>? BeforeLogin { get; set; }
 
         public Action? LoginHandled { get; set; }
+
+        /// <summary>
+        /// 服务端是否已持有当前构建的配置快照
+        /// </summary>
+        public bool ServerConfigReady
+        {
+            get { return serverConfigReady; }
+        }
+
+        public string ServerConfigBuild
+        {
+            get { return serverConfigBuild; }
+        }
 
         public void Start()
         {
@@ -126,8 +142,11 @@ namespace OpenKleins.Patcher.Modules
                     return;
                 }
 
+                current.GameBuild = GameBuild.Resolve();
+
                 if (cmdId == 1001)
                 {
+                    EnsureHandshake(current);
                     RunOnMainThread(() =>
                     {
                         try
@@ -168,6 +187,33 @@ namespace OpenKleins.Patcher.Modules
                 log.Error($"[Bridge] request failed(cmdId={cmdId} error={LogFields.Err(ex)}).", ex);
                 RequestReconnect();
                 PostCallback(lease, cmdId + 1, sequence, Array.Empty<byte>());
+            }
+        }
+
+        /// <summary>
+        /// 在登录导出前完成握手, 以便拿到服务端的配置快照状态
+        /// </summary>
+        private void EnsureHandshake(NetworkClient current)
+        {
+            if (handshakeDone)
+            {
+                return;
+            }
+
+            handshakeDone = true;
+            try
+            {
+                current.GameBuild = GameBuild.Resolve();
+                var watch = System.Diagnostics.Stopwatch.StartNew();
+                using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+                var hello = current.EnsureHelloAsync(timeout.Token).GetAwaiter().GetResult();
+                serverConfigReady = hello.ConfigReady;
+                serverConfigBuild = hello.ConfigBuild;
+                log.Info($"[Bridge] handshake config-ready={hello.ConfigReady} build={LogFields.Quote(hello.ConfigBuild)} took={watch.ElapsedMilliseconds}ms.");
+            }
+            catch (Exception ex)
+            {
+                log.Warn($"[Bridge] handshake failed {LogFields.Err(ex)}.");
             }
         }
 
@@ -315,6 +361,9 @@ namespace OpenKleins.Patcher.Modules
                     };
                     candidate.Connect(host, port, ConnectTimeoutMs);
                     link = candidate;
+                    handshakeDone = false;
+                    serverConfigReady = false;
+                    serverConfigBuild = string.Empty;
                     reconnectRequested.Reset();
                     ready.Set();
                     log.Info($"[Bridge] connected host: {host}:{port} (attempts={attempts + 1}).");

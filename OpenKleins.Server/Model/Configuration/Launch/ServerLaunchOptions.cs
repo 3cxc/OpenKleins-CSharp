@@ -9,6 +9,7 @@ namespace OpenKleins.Server.Model.Configuration.Launch
         public int Port { get; init; }
         public string DataDirectory { get; init; } = string.Empty;
         public string Channel { get; init; } = string.Empty;
+        public bool ForceConfig { get; init; }
 
         public static string Usage =>
                     """
@@ -16,6 +17,7 @@ namespace OpenKleins.Server.Model.Configuration.Launch
               --port <port>         Listening port (default 10302).
               --data-dir <path>     Data directory (default data).
               --channel             Client channel (default steam).
+              --force-config        Ignore stored snapshot and ask client to export again.
               --help                Show this help.
             """;
 
@@ -25,6 +27,7 @@ namespace OpenKleins.Server.Model.Configuration.Launch
         public static ServerLaunchOptions Parse(string[] args)
         {
             bool showHelp = false;
+            bool forceConfig = false;
             int port = 10302;
 
             string dataDirectory = Path.Combine(AppContext.BaseDirectory, "data");
@@ -48,6 +51,9 @@ namespace OpenKleins.Server.Model.Configuration.Launch
                     case "--channel":
                         channel = TakeValue(args, ref i, arg);
                         break;
+                    case "--force-config":
+                        forceConfig = true;
+                        break;
                     default:
                         throw new ArgumentException($"Unknown startup parameter: {arg}.");
                 }
@@ -63,7 +69,8 @@ namespace OpenKleins.Server.Model.Configuration.Launch
                 ShowHelp = showHelp,
                 Port = port,
                 DataDirectory = dataDirectory,
-                Channel = channel
+                Channel = channel,
+                ForceConfig = forceConfig
             };
         }
 

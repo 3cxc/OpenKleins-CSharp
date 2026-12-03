@@ -58,6 +58,21 @@ namespace OpenKleins.Client
 
         public event Action? Disconnected;
 
+        /// <summary>
+        /// 当前游戏构建标识
+        /// </summary>
+        public string GameBuild { get; set; } = string.Empty;
+
+        public HelloResponsePacket? Hello
+        {
+            get { return gameSession.Hello; }
+        }
+
+        public Task<HelloResponsePacket> EnsureHelloAsync(CancellationToken token)
+        {
+            return gameSession.EnsureHelloAsync(token);
+        }
+
         public bool IsConnected
         {
             get

@@ -17,5 +17,11 @@ namespace OpenKleins.Model.Packets.Client
 
         [Key(2)]
         public string Channel { get; set; } = string.Empty;
+
+        [Key(3)]
+        public bool ConfigReady { get; set; }
+
+        [Key(4)]
+        public string ConfigBuild { get; set; } = string.Empty;
     }
 }

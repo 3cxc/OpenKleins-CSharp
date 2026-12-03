@@ -17,5 +17,8 @@ namespace OpenKleins.Model.Packets.Server
 
         [Key(2)]
         public int ProtocolVersion { get; set; }
+
+        [Key(3)]
+        public string GameBuild { get; set; } = string.Empty;
     }
 }

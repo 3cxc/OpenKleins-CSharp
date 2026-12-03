@@ -1,4 +1,5 @@
 using OpenKleins.Model;
+using OpenKleins.Server.Model.Logging;
 using OpenKleins.Server.Model.Packets.Abstract;
 using OpenKleins.Server.Service;
 
@@ -28,11 +29,22 @@ namespace OpenKleins.Server.Model.Packets
                 return;
             }
 
+            var configReady = !resources.IsEmpty
+                && !resources.ForceConfig
+                && !string.IsNullOrEmpty(resources.GameBuild)
+                && resources.GameBuild == packet.GameBuild;
+
+            Log.Print("hello config-ready=" + configReady.ToString(System.Globalization.CultureInfo.InvariantCulture)
+                + " server-build=" + (string.IsNullOrEmpty(resources.GameBuild) ? "<none>" : resources.GameBuild)
+                + " client-build=" + (string.IsNullOrEmpty(packet.GameBuild) ? "<none>" : packet.GameBuild));
+
             Send(new HelloResponsePacket
             {
                 ServerVersion = version.ToString(),
                 ProtocolVersion = ProtocolInfo.ProtocolVersion,
-                Channel = resources.Channel
+                Channel = resources.Channel,
+                ConfigReady = configReady,
+                ConfigBuild = resources.GameBuild
             });
         }
     }

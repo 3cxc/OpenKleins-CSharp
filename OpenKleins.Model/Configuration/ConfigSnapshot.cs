@@ -19,6 +19,9 @@ namespace OpenKleins.Model.Configuration
 
         [Key(3)]
         public ConfigTable[] Tables { get; set; } = System.Array.Empty<ConfigTable>();
+
+        [Key(4)]
+        public string GameBuild { get; set; } = string.Empty;
     }
 }
 

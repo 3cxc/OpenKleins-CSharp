@@ -42,6 +42,13 @@ namespace OpenKleins.Patcher.Modules
                 return true;
             }
 
+            if (bridge.ServerConfigReady)
+            {
+                done = true;
+                log.Info($"[Config] export skipped, server has snapshot build ({LogFields.Quote(bridge.ServerConfigBuild)}).");
+                return true;
+            }
+
             if (running || !bridge.IsReady || LuaClient.GetMainState() == null)
             {
                 return false;
@@ -113,6 +120,8 @@ namespace OpenKleins.Patcher.Modules
                     log.Warn("[Config] export produced no tables.");
                     return;
                 }
+
+                snapshot.GameBuild = GameBuild.Resolve();
 
                 if (!bridge.SendConfigSnapshot(snapshot))
                 {
