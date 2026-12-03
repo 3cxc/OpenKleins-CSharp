@@ -94,7 +94,7 @@ namespace OpenKleins.Server.Service
                 return;
             }
 
-            request.AcceptIfKey(ProtocolInfo.ProjectName);  
+            request.AcceptIfKey(ProtocolInfo.ProjectName);
         }
 
         void INetEventListener.OnPeerConnected(NetPeer peer)
@@ -110,7 +110,7 @@ namespace OpenKleins.Server.Service
         {
             string ip = peer.Address.ToString();
             int port = peer.Port;
-            
+
             status.PeerDisconnected();
             Log.Print($"[Network] Client {ip}:{port} disconnected. Reason: {disconnectInfo.Reason.ToString()}.\n");
         }
@@ -138,7 +138,7 @@ namespace OpenKleins.Server.Service
                 catch (Exception)
                 {
                     peer.Disconnect();
-                }               
+                }
             }
         }
 

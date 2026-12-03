@@ -1,6 +1,6 @@
-using System.Runtime.InteropServices;
 using OpenKleins.Patcher.Hijack;
 using OpenKleins.Patcher.Modules;
+using System.Runtime.InteropServices;
 
 namespace OpenKleins.Patcher
 {
